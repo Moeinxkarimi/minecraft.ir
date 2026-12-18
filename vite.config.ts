@@ -9,9 +9,9 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 export default defineConfig(() => {
   return {
-    // GitHub Pages serves this project from /m/; relative asset URLs
-    // also keep the app working when deployed under a repository subpath.
-    base: '/m/',
+    // GitHub Pages project sites are served under /<repository-name>/.
+    // Keep this in sync with public/404.html.
+    base: '/minecraft.ir/',
     plugins: [
       react(),
       tailwindcss(),
