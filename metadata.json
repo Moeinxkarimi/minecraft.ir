@@ -1,0 +1,6 @@
+{
+  "name": "MOEIN — قلمرو مودهای ماینکرفت بدراک موبایل",
+  "description": "مرجع معرفی و دانلود مودهای کاربردی، Add-onهای اختصاصی، پک‌های کاهش لگ، محتوای PvP و سفارش تبلیغات ماینکرفت بدراک موبایل.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

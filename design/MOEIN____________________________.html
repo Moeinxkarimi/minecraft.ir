@@ -1,0 +1,817 @@
+<!DOCTYPE html><html lang="fa" dir="rtl" class="dark scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MOEIN | تعرفه و ثبت سفارش تبلیغات</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="8a3b89b841370a34===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'surface': '#0B0708',
+        'surface-container-low': '#12090A',
+        'surface-container': '#180C0D',
+        'surface-container-high': '#231113',
+        'surface-container-highest': '#2E1719',
+        'on-surface': '#F7ECEC',
+        'on-surface-variant': '#CFA9AB',
+        'on-surface-muted': '#8C6668',
+        'primary': '#C4141F',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#E2222B',
+        'primary-deep': '#8C0F18',
+        'primary-container': '#410003',
+        'on-primary-container': '#FFDAD6',
+        'accent': '#FF3B45',
+        'on-accent': '#0B0708',
+        'outline': '#5C403D',
+        'outline-variant': '#351B1D',
+        'success': '#22C55E',
+        'on-success': '#052E16',
+        'warning': '#F59E0B',
+        'on-warning': '#451A03',
+        'error': '#FF5449',
+        'on-error': '#410002',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'section-sm': '40px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Vazirmatn"', 'sans-serif'],
+        'headline': ['"Vazirmatn"', 'sans-serif'],
+        'title': ['"Vazirmatn"', 'sans-serif'],
+        'body': ['"Vazirmatn"', 'sans-serif'],
+        'label': ['"Vazirmatn"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '60px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['30px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '800' }],
+        'headline-lg': ['36px', { lineHeight: '46px', letterSpacing: '-0.25px', fontWeight: '800' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '800' }],
+        'headline-md': ['28px', { lineHeight: '38px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-sm': ['22px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['17px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+
+    .glass-panel {
+      backdrop-filter: blur(20px) saturate(140%);
+      -webkit-backdrop-filter: blur(20px) saturate(140%);
+      box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.09), 0 20px 50px -20px rgba(196, 20, 31, 0.35);
+    }
+
+    .glass-card {
+      backdrop-filter: blur(16px) saturate(135%);
+      -webkit-backdrop-filter: blur(16px) saturate(135%);
+      box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.1), 0 14px 36px -16px rgba(0, 0, 0, 0.72);
+      transition: transform 220ms cubic-bezier(0.2, 0, 0, 1), border-color 150ms ease-out, box-shadow 220ms ease-out;
+    }
+
+    .glass-card:hover {
+      transform: translateY(-4px);
+      box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.18), 0 22px 48px -14px rgba(255, 59, 69, 0.3);
+    }
+
+    .glass-btn {
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.18), 0 10px 28px -10px rgba(196, 20, 31, 0.55);
+      transition: transform 150ms ease-out, background-color 150ms ease-out, border-color 150ms ease-out, box-shadow 150ms ease-out;
+    }
+
+    .glass-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.25), 0 16px 34px -10px rgba(255, 59, 69, 0.65);
+    }
+
+    @keyframes glassReveal {
+      from {
+        opacity: 0;
+        transform: translateY(18px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes orbFloat {
+      0%, 100% {
+        transform: translate3d(0, 0, 0) scale(1);
+        opacity: 0.75;
+      }
+      50% {
+        transform: translate3d(28px, -22px, 0) scale(1.12);
+        opacity: 1;
+      }
+    }
+
+    @keyframes neonPulse {
+      0%, 100% {
+        box-shadow: 0 0 14px rgba(255, 59, 69, 0.28), inset 0 0 12px rgba(255, 59, 69, 0.12);
+      }
+      50% {
+        box-shadow: 0 0 28px rgba(255, 59, 69, 0.55), inset 0 0 18px rgba(255, 59, 69, 0.22);
+      }
+    }
+
+    @keyframes beaconPing {
+      0% {
+        transform: scale(1);
+        opacity: 0.85;
+      }
+      75%, 100% {
+        transform: scale(2.4);
+        opacity: 0;
+      }
+    }
+
+    @keyframes neonSweep {
+      0% {
+        background-position: 200% 0;
+      }
+      100% {
+        background-position: -200% 0;
+      }
+    }
+
+    @keyframes btnSheen {
+      0%, 72% {
+        transform: translateX(140%) skewX(-20deg);
+      }
+      100% {
+        transform: translateX(-140%) skewX(-20deg);
+      }
+    }
+
+    .neon-text {
+      text-shadow: 0 0 18px rgba(255, 59, 69, 0.6), 0 0 38px rgba(196, 20, 31, 0.35);
+    }
+
+    .neon-border {
+      border-color: rgba(255, 59, 69, 0.55) !important;
+      box-shadow: 0 0 22px rgba(255, 59, 69, 0.28), inset 0 0 16px rgba(255, 59, 69, 0.12);
+    }
+
+    .neon-pulse {
+      animation: neonPulse 3.2s ease-in-out infinite;
+    }
+
+    .neon-beacon {
+      position: relative;
+    }
+    .neon-beacon::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 9999px;
+      background-color: #FF3B45;
+      animation: beaconPing 2s cubic-bezier(0, 0, 0.2, 1) infinite;
+    }
+
+    .neon-divider {
+      height: 1px;
+      width: 100%;
+      background: linear-gradient(90deg, transparent 0%, rgba(196, 20, 31, 0.35) 20%, rgba(255, 59, 69, 0.95) 50%, rgba(196, 20, 31, 0.35) 80%, transparent 100%);
+      background-size: 200% 100%;
+      box-shadow: 0 0 14px rgba(255, 59, 69, 0.55);
+      animation: neonSweep 5s linear infinite;
+    }
+
+    .neon-btn-glow {
+      position: relative;
+      overflow: hidden;
+      box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.25), 0 0 22px rgba(255, 59, 69, 0.45);
+    }
+    .neon-btn-glow::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      width: 45%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.28), transparent);
+      animation: btnSheen 4.5s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    .orb-float-1 {
+      animation: orbFloat 11s ease-in-out infinite;
+    }
+    .orb-float-2 {
+      animation: orbFloat 14s ease-in-out infinite reverse;
+    }
+    .orb-float-3 {
+      animation: orbFloat 16s ease-in-out infinite;
+    }
+
+    .reveal {
+      animation: glassReveal 520ms cubic-bezier(0.2, 0, 0, 1) both;
+    }
+
+    .reveal-delay-1 { animation-delay: 80ms; }
+    .reveal-delay-2 { animation-delay: 160ms; }
+    .reveal-delay-3 { animation-delay: 240ms; }
+    .reveal-delay-4 { animation-delay: 320ms; }
+    .reveal-delay-5 { animation-delay: 400ms; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal, .glass-card, .glass-btn, .neon-pulse, .neon-beacon::after, .neon-divider, .neon-btn-glow::after, .orb-float-1, .orb-float-2, .orb-float-3 {
+        animation: none !important;
+        transition: none !important;
+        transform: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+  <div class="relative min-h-screen flex flex-col bg-surface overflow-x-clip">
+    <!-- Ambient Crimson Neon Depth Layers for Glass Refraction -->
+    <div aria-hidden="true" class="pointer-events-none fixed inset-0 z-0 overflow-hidden">
+      <div class="orb-float-1 absolute -top-40 right-1/4 w-96 h-96 rounded-full bg-primary/25 blur-3xl"></div>
+      <div class="orb-float-2 absolute top-1/3 -left-24 w-96 h-96 rounded-full bg-accent/20 blur-3xl"></div>
+      <div class="orb-float-3 absolute bottom-1/4 right-1/3 w-96 h-96 rounded-full bg-primary-deep/30 blur-3xl"></div>
+    </div>
+
+    <!-- Header & Navigation (Shared Shell) -->
+    <header class="sticky top-0 z-40 bg-surface-container/60 glass-panel border-b border-accent/25">
+      <div class="max-w-7xl mx-auto px-page-margin h-20 flex items-center justify-between gap-gutter-md">
+        <!-- MOEIN Brand Logo -->
+        <a href="../moein-homepage/MoeinHomepage.html" class="group flex items-center gap-gutter-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-md p-1">
+          <span class="w-10 h-10 rounded-md bg-surface-container-highest/70 border border-accent/40 neon-pulse flex items-center justify-center shrink-0">
+            <svg viewBox="0 0 64 64" class="w-7 h-7" aria-hidden="true">
+              <path d="M13 48V16h9l10 14 10-14h9v32h-9V30L32 44 22 30v18z" fill="#FF3B45"></path>
+            </svg>
+          </span>
+          <span class="flex flex-col">
+            <span data-design-text-token="title-md" class="font-headline text-title-md text-on-surface leading-none">MOEIN</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">ماینکرفت بدراک موبایل</span>
+          </span>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav aria-label="منوی اصلی" class="hidden lg:flex items-center gap-gutter-xs px-gutter-sm py-1.5 rounded-full bg-surface-container-high/45 border border-on-surface/10">
+          <a href="../moein-homepage/MoeinHomepage.html" class="px-gutter-md py-2 rounded-full text-on-surface-variant hover:text-on-surface hover:bg-surface-container-highest/50 transition-colors duration-state-change">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">خانه</span>
+          </a>
+          <a href="../moein-mods-archive/MoeinModsArchive.html" class="px-gutter-md py-2 rounded-full text-on-surface-variant hover:text-on-surface hover:bg-surface-container-highest/50 transition-colors duration-state-change">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">مودها و محتوا</span>
+          </a>
+          <a href="#ads-top" aria-current="page" class="px-gutter-md py-2 rounded-full bg-surface-container-highest/70 text-on-surface transition-colors duration-state-change">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">تعرفه تبلیغات</span>
+          </a>
+          <a href="#payment-steps" class="px-gutter-md py-2 rounded-full text-on-surface-variant hover:text-on-surface hover:bg-surface-container-highest/50 transition-colors duration-state-change">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">راهنمای پرداخت</span>
+          </a>
+        </nav>
+
+        <!-- Desktop Actions & Mobile Menu Trigger -->
+        <div class="flex items-center gap-gutter-sm">
+          <a href="https://rubika.ir/Moein_x_karimi" target="_blank" rel="noopener noreferrer" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="hidden sm:inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2.5 rounded-md bg-primary/90 hover:bg-primary-hover active:bg-primary-deep text-on-primary glass-btn focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">forum</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">کانال روبیکا</span>
+          </a>
+
+          <button id="mobile-menu-open" type="button" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="باز کردن منوی ناوبری" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-md bg-surface-container-high/60 hover:bg-surface-container-highest/80 border border-on-surface/15 text-on-surface transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">menu</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="ads-top" class="relative z-10 flex-1">
+      <!-- Page Hero & Pricing Notice -->
+      <section class="max-w-7xl mx-auto px-page-margin pt-section-sm lg:pt-section pb-gutter-xl">
+        <div class="p-gutter-lg lg:p-gutter-xl rounded-xl bg-surface-container/50 glass-panel neon-border flex flex-col gap-gutter-lg reveal">
+          <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-sm">
+              <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" class="w-fit inline-flex items-center gap-gutter-sm px-gutter-md py-1 rounded-full bg-primary-container/75 border border-accent/55 neon-pulse text-on-primary-container">
+                <span class="w-2.5 h-2.5 rounded-full bg-accent neon-beacon" aria-hidden="true"></span>
+                <span data-design-text-token="label-md" class="font-label text-label-md">ثبت مستقیم سفارش در روبیکا</span>
+              </span>
+              <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface neon-text text-balance">
+                تعرفه و ثبت سفارش تبلیغات در MOEIN
+              </h1>
+              <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant max-w-prose text-pretty">
+                پلن تبلیغاتی مورد نظر خود را انتخاب کنید، مشخصات بنر را وارد نمایید و متن آماده را برای تیم مدیریت تبلیغات در روبیکا بفرستید.
+              </p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-gutter-sm shrink-0">
+              <a href="#order-builder" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-md bg-primary/90 hover:bg-primary-hover text-on-primary glass-btn neon-btn-glow font-label text-label-lg">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">edit_document</span>
+                <span>تکمیل فرم سفارش</span>
+              </a>
+              <a href="https://rubika.ir/Moeinx_ads" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-md bg-surface-container-high/55 hover:bg-surface-container-highest/75 border border-on-surface/15 text-on-surface glass-btn font-label text-label-lg">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">send</span>
+                <span>روبیکای مدیریت (Moeinx_ads)</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Extra Link Policy Banner -->
+          <div class="p-gutter-md rounded-lg bg-primary-container/45 border border-accent/40 flex flex-col sm:flex-row sm:items-center gap-gutter-md">
+            <span class="w-10 h-10 rounded-md bg-primary/80 text-on-primary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">link</span>
+            </span>
+            <div class="flex flex-col gap-gutter-xs">
+              <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface">
+                قانون لینک اضافه در بنر تبلیغاتی
+              </p>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+                هر لینک اضافه به بنر شما در روبیکا <strong class="text-on-surface">۲۰٬۰۰۰ تومان</strong> هزینه دارد. توجه کنید این تعرفه فقط برای لینک‌های <strong class="text-on-surface">روبیکا</strong> است و لینک پلتفرم‌های دیگر (تلگرام، یوتیوب، اینستاگرام و...) قیمت جداگانه دارد.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Advertising Plans Grid -->
+      <section class="max-w-7xl mx-auto px-page-margin pb-section-sm">
+        <div class="flex flex-col gap-gutter-sm mb-gutter-lg reveal">
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">
+            لیست قیمت تبلیغات
+          </h2>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+            روی هر پلن کلیک کنید تا به‌صورت خودکار در فرم سفارش انتخاب شود.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-gutter-lg items-stretch">
+          <article data-component-id="card-plan" data-component-type="card" data-component-variant="action" class="h-full flex flex-col justify-between rounded-lg bg-surface-container/55 glass-card border border-on-surface/15 hover:border-accent/60 p-gutter-lg gap-gutter-md reveal">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">۳ ساعت</h3>
+              <span data-design-text-token="title-md" class="font-title text-title-md text-accent tabular-nums">۲۰٬۰۰۰ تومان</span>
+            </header>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">انتشار بنر تبلیغاتی به مدت ۳ ساعت در کانال رسمی MOEIN.</p>
+            <footer>
+              <button type="button" data-plan="۳ ساعت" data-price="20000" class="pick-plan-btn w-full py-2.5 px-gutter-md rounded-md bg-surface-container-high/65 hover:bg-primary/90 text-on-surface hover:text-on-primary border border-on-surface/15 glass-btn font-label text-label-lg">انتخاب این پلن</button>
+            </footer>
+          </article>
+
+          <article data-component-id="card-plan" data-component-type="card" data-component-variant="action" class="h-full flex flex-col justify-between rounded-lg bg-surface-container/55 glass-card border border-on-surface/15 hover:border-accent/60 p-gutter-lg gap-gutter-md reveal reveal-delay-1">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">۶ ساعت</h3>
+              <span data-design-text-token="title-md" class="font-title text-title-md text-accent tabular-nums">۳۰٬۰۰۰ تومان</span>
+            </header>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">انتشار بنر تبلیغاتی به مدت ۶ ساعت در کانال رسمی MOEIN.</p>
+            <footer>
+              <button type="button" data-plan="۶ ساعت" data-price="30000" class="pick-plan-btn w-full py-2.5 px-gutter-md rounded-md bg-surface-container-high/65 hover:bg-primary/90 text-on-surface hover:text-on-primary border border-on-surface/15 glass-btn font-label text-label-lg">انتخاب این پلن</button>
+            </footer>
+          </article>
+
+          <article data-component-id="card-plan" data-component-type="card" data-component-variant="action" class="h-full flex flex-col justify-between rounded-lg bg-surface-container/55 glass-card border border-on-surface/15 hover:border-accent/60 p-gutter-lg gap-gutter-md reveal reveal-delay-2">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">۱۰ ساعت</h3>
+              <span data-design-text-token="title-md" class="font-title text-title-md text-accent tabular-nums">۶۰٬۰۰۰ تومان</span>
+            </header>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-balance">انتشار بنر تبلیغاتی به مدت ۱۰ ساعت با بازدهی مناسب روزانه.</p>
+            <footer>
+              <button type="button" data-plan="۱۰ ساعت" data-price="60000" class="pick-plan-btn w-full py-2.5 px-gutter-md rounded-md bg-surface-container-high/65 hover:bg-primary/90 text-on-surface hover:text-on-primary border border-on-surface/15 glass-btn font-label text-label-lg">انتخاب این پلن</button>
+            </footer>
+          </article>
+
+          <article data-component-id="card-plan" data-component-type="card" data-component-variant="action" class="h-full flex flex-col justify-between rounded-lg bg-surface-container/55 glass-card border border-on-surface/15 hover:border-accent/60 p-gutter-lg gap-gutter-md reveal reveal-delay-3">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">۲۴ ساعت</h3>
+              <span data-design-text-token="title-md" class="font-title text-title-md text-accent tabular-nums">۱۰۰٬۰۰۰ تومان</span>
+            </header>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">یک شبانه‌روز کامل نمایش بنر در کانال برای جذب حداکثری مخاطب.</p>
+            <footer>
+              <button type="button" data-plan="۲۴ ساعت" data-price="100000" class="pick-plan-btn w-full py-2.5 px-gutter-md rounded-md bg-surface-container-high/65 hover:bg-primary/90 text-on-surface hover:text-on-primary border border-on-surface/15 glass-btn font-label text-label-lg">انتخاب این پلن</button>
+            </footer>
+          </article>
+
+          <article data-component-id="card-plan" data-component-type="card" data-component-variant="action" class="h-full flex flex-col justify-between rounded-lg bg-surface-container/55 glass-card border border-on-surface/15 hover:border-accent/60 p-gutter-lg gap-gutter-md reveal reveal-delay-4">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">۴۸ ساعت</h3>
+              <span data-design-text-token="title-md" class="font-title text-title-md text-accent tabular-nums">۱۵۰٬۰۰۰ تومان</span>
+            </header>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">دو روز کامل تبلیغ مداوم برای معرفی سرورها، کانال‌ها و پروژه‌ها.</p>
+            <footer>
+              <button type="button" data-plan="۴۸ ساعت" data-price="150000" class="pick-plan-btn w-full py-2.5 px-gutter-md rounded-md bg-surface-container-high/65 hover:bg-primary/90 text-on-surface hover:text-on-primary border border-on-surface/15 glass-btn font-label text-label-lg">انتخاب این پلن</button>
+            </footer>
+          </article>
+
+          <article data-component-id="card-plan" data-component-type="card" data-component-variant="action" class="h-full flex flex-col justify-between rounded-lg bg-surface-container-high/65 glass-card neon-border neon-pulse p-gutter-lg gap-gutter-md reveal reveal-delay-5">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="w-2 h-2 rounded-full bg-accent neon-beacon" aria-hidden="true"></span>
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">ویژه • ۷ روز</h3>
+              </div>
+              <span data-design-text-token="title-md" class="font-title text-title-md text-accent neon-text tabular-nums">۲۰۰٬۰۰۰ تومان</span>
+            </header>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">پلن ویژه هفتگی برای بیشترین دیده شدن در کامیونیتی ماینکرفت موبایل.</p>
+            <footer>
+              <button type="button" data-plan="ویژه • ۷ روز" data-price="200000" class="pick-plan-btn w-full py-2.5 px-gutter-md rounded-md bg-primary/90 hover:bg-primary-hover text-on-primary glass-btn neon-btn-glow font-label text-label-lg">انتخاب این پلن</button>
+            </footer>
+          </article>
+        </div>
+      </section>
+
+      <div aria-hidden="true" class="max-w-7xl mx-auto px-page-margin"><div class="neon-divider"></div></div>
+
+      <!-- Interactive Order Builder & Copyable Message -->
+      <section id="order-builder" class="max-w-7xl mx-auto px-page-margin py-section-sm">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+          <!-- Form Inputs -->
+          <div class="lg:col-span-7 p-gutter-lg lg:p-gutter-xl rounded-xl bg-surface-container/55 glass-panel border border-on-surface/15 flex flex-col gap-gutter-lg reveal">
+            <div class="flex flex-col gap-gutter-xs">
+              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">
+                ثبت مشخصات تبلیغ
+              </h2>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+                مشخصات بنر و لینک‌های خود را وارد کنید تا متن آماده سفارش به‌صورت خودکار ساخته شود.
+              </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="ad-plan" class="font-label text-label-md text-on-surface">پلن تبلیغاتی</label>
+                <select id="ad-plan" class="rounded-md bg-surface-container-high/70 border border-on-surface/15 text-on-surface font-body text-body-md focus:border-accent focus:ring-accent">
+                  <option value="20000" data-label="۳ ساعت">۳ ساعت — ۲۰٬۰۰۰ تومان</option>
+                  <option value="30000" data-label="۶ ساعت">۶ ساعت — ۳۰٬۰۰۰ تومان</option>
+                  <option value="60000" data-label="۱۰ ساعت">۱۰ ساعت — ۶۰٬۰۰۰ تومان</option>
+                  <option value="100000" data-label="۲۴ ساعت">۲۴ ساعت — ۱۰۰٬۰۰۰ تومان</option>
+                  <option value="150000" data-label="۴۸ ساعت">۴۸ ساعت — ۱۵۰٬۰۰۰ تومان</option>
+                  <option value="200000" data-label="ویژه • ۷ روز">ویژه • ۷ روز — ۲۰۰٬۰۰۰ تومان</option>
+                </select>
+              </div>
+
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="ad-title" class="font-label text-label-md text-on-surface">نام کانال، سرور یا پروژه</label>
+                <input id="ad-title" type="text" placeholder="مثلاً: سرور بدوارز یا کانال روبیکا..." class="rounded-md bg-surface-container-high/70 border border-on-surface/15 text-on-surface placeholder:text-on-surface-variant font-body text-body-md focus:border-accent focus:ring-accent">
+              </div>
+            </div>
+
+            <!-- Extra Rubika Links Counter -->
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md p-gutter-md rounded-md bg-surface-container-high/60 border border-on-surface/15">
+              <div>
+                <p class="font-label text-label-lg text-on-surface">لینک اضافه روبیکا در بنر</p>
+                <p class="font-body text-body-sm text-on-surface-variant">هر لینک اضافه روبیکا: ۲۰٬۰۰۰ تومان</p>
+              </div>
+              <div class="flex items-center gap-gutter-sm shrink-0">
+                <button id="rubika-links-dec" type="button" aria-label="کاهش لینک روبیکا" class="w-9 h-9 rounded-md bg-surface-container/70 border border-on-surface/15 text-on-surface hover:border-accent">-</button>
+                <span id="rubika-links-count" class="font-label text-label-lg tabular-nums w-8 text-center">۰</span>
+                <button id="rubika-links-inc" type="button" aria-label="افزایش لینک روبیکا" class="w-9 h-9 rounded-md bg-surface-container/70 border border-on-surface/15 text-on-surface hover:border-accent">+</button>
+              </div>
+            </div>
+
+            <!-- Other Platforms Toggle -->
+            <label class="flex items-center gap-gutter-sm p-gutter-md rounded-md bg-surface-container-high/45 border border-on-surface/10 cursor-pointer">
+              <input id="other-platform-check" type="checkbox" class="rounded bg-surface-container border-on-surface/30 text-primary focus:ring-accent shrink-0">
+              <span class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md text-on-surface">لینک پلتفرم‌های دیگر (تلگرام، یوتیوب، اینستاگرام و...) هم دارم</span>
+                <span class="font-body text-body-sm text-on-surface-variant">تعرفه لینک پلتفرم‌های غیر از روبیکا جداگانه است و هنگام بررسی توسط مدیریت اعلام می‌شود.</span>
+              </span>
+            </label>
+
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="ad-links" class="font-label text-label-md text-on-surface">لینک یا آیدی‌های داخل بنر</label>
+              <input id="ad-links" type="text" placeholder="مثلاً: @MyChannel یا لینک روبیکا / پلتفرم دیگر..." class="rounded-md bg-surface-container-high/70 border border-on-surface/15 text-on-surface placeholder:text-on-surface-variant font-body text-body-md focus:border-accent focus:ring-accent">
+            </div>
+
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="ad-desc" class="font-label text-label-md text-on-surface">توضیحات تبلیغ / متن بنر</label>
+              <textarea id="ad-desc" rows="3" placeholder="توضیح کوتاه درباره موضوع تبلیغ یا زمان دلخواه انتشار..." class="rounded-md bg-surface-container-high/70 border border-on-surface/15 text-on-surface placeholder:text-on-surface-variant font-body text-body-md focus:border-accent focus:ring-accent"></textarea>
+            </div>
+          </div>
+
+          <!-- Generated Message & Copy Card -->
+          <div class="lg:col-span-5 p-gutter-lg lg:p-gutter-xl rounded-xl bg-surface-container/65 glass-panel border border-accent/40 flex flex-col gap-gutter-lg reveal reveal-delay-1">
+            <div class="flex items-center justify-between gap-gutter-sm pb-gutter-md border-b border-on-surface/10">
+              <span class="font-label text-label-lg text-on-surface">مبلغ پایه + لینک روبیکا:</span>
+              <span id="builder-total" class="font-headline text-headline-sm text-accent tabular-nums">۲۰٬۰۰۰ تومان</span>
+            </div>
+
+            <p id="other-platform-note" hidden class="font-body text-body-sm text-accent">
+              + هزینه لینک پلتفرم‌های غیر از روبیکا به‌صورت جداگانه با مدیریت هماهنگ می‌شود.
+            </p>
+
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-on-surface-variant">متن آماده سفارش (قابل کپی):</span>
+              <div id="order-preview" class="p-gutter-md rounded-md bg-surface/75 border border-on-surface/15 font-body text-body-sm text-on-surface whitespace-pre-line leading-relaxed"></div>
+            </div>
+
+            <div class="flex flex-col gap-gutter-sm">
+              <button id="copy-builder-btn" type="button" class="w-full py-3 px-gutter-lg rounded-md bg-primary/90 hover:bg-primary-hover text-on-primary glass-btn font-label text-label-lg flex items-center justify-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">content_copy</span>
+                <span>کپی متن سفارش</span>
+              </button>
+
+              <a href="https://rubika.ir/Moeinx_ads" target="_blank" rel="noopener noreferrer" class="w-full py-3 px-gutter-lg rounded-md bg-surface-container-high/65 hover:bg-surface-container-highest/80 text-on-surface border border-on-surface/15 glass-btn font-label text-label-lg flex items-center justify-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">send</span>
+                <span>ارسال به روبیکای مدیریت (Moeinx_ads)</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3-Step Payment Guide -->
+      <section id="payment-steps" class="max-w-7xl mx-auto px-page-margin py-section-sm lg:py-section border-t border-on-surface/10">
+        <div class="flex flex-col gap-gutter-sm mb-gutter-xl reveal">
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">
+            مراحل ثبت و انتشار تبلیغ
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+          <article class="h-full flex flex-col gap-gutter-md p-gutter-lg rounded-lg bg-surface-container/55 glass-card border border-on-surface/15 reveal reveal-delay-1">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="w-9 h-9 rounded-full bg-primary/90 text-on-primary glass-btn flex items-center justify-center font-label text-label-lg tabular-nums">۱</span>
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">انتخاب پلن و لینک‌ها</h3>
+            </div>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+              مدت زمان تبلیغ (از ۳ ساعت تا ۷ روز ویژه) و تعداد لینک‌های اضافه روبیکا را مشخص کنید.
+            </p>
+          </article>
+
+          <article class="h-full flex flex-col gap-gutter-md p-gutter-lg rounded-lg bg-surface-container/55 glass-card border border-on-surface/15 reveal reveal-delay-2">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="w-9 h-9 rounded-full bg-primary/90 text-on-primary glass-btn flex items-center justify-center font-label text-label-lg tabular-nums">۲</span>
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">کپی و ارسال به Moeinx_ads</h3>
+            </div>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+              متن ساخته‌شده را کپی کرده و همراه بنر خود به آیدی روبیکای مدیریت تبلیغات ارسال کنید.
+            </p>
+          </article>
+
+          <article class="h-full flex flex-col gap-gutter-md p-gutter-lg rounded-lg bg-surface-container/55 glass-card border border-on-surface/15 reveal reveal-delay-3">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="w-9 h-9 rounded-full bg-primary/90 text-on-primary glass-btn flex items-center justify-center font-label text-label-lg tabular-nums">۳</span>
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">تأیید و ارسال رسید</h3>
+            </div>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+              پس از تأیید نهایی مدیریت، مبلغ را واریز کرده و رسید پرداخت را برای انتشار تبلیغ ارسال نمایید.
+            </p>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer (Shared Shell) -->
+    <footer class="relative z-10 bg-surface-container-low/60 glass-panel border-t border-on-surface/10">
+      <div class="max-w-7xl mx-auto px-page-margin py-section-sm">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-xl pb-gutter-xl border-b border-on-surface/10">
+          <!-- Brand Column -->
+          <div class="md:col-span-5 flex flex-col gap-gutter-md">
+            <a href="../moein-homepage/MoeinHomepage.html" class="flex items-center gap-gutter-sm w-fit">
+              <span class="w-10 h-10 rounded-md bg-surface-container-highest/70 border border-on-surface/15 flex items-center justify-center shrink-0">
+                <svg viewBox="0 0 64 64" class="w-7 h-7" aria-hidden="true">
+                  <path d="M13 48V16h9l10 14 10-14h9v32h-9V30L32 44 22 30v18z" fill="#FF3B45"></path>
+                </svg>
+              </span>
+              <span data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">MOEIN</span>
+            </a>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant max-w-prose">
+              کامیونیتی تخصصی مود، Add-on، محتوای PvP، آموزش BedWars و بهینه‌سازی ماینکرفت بدراک موبایل برای بازیکنان فارسی‌زبان.
+            </p>
+          </div>
+
+          <!-- Navigation Column -->
+          <div class="md:col-span-3 flex flex-col gap-gutter-sm">
+            <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface mb-gutter-xs">دسترسی سریع</h3>
+            <a href="../moein-homepage/MoeinHomepage.html" class="text-body-sm text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">خانه</a>
+            <a href="../moein-mods-archive/MoeinModsArchive.html" class="text-body-sm text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">مودها و محتوا</a>
+            <a href="#ads-top" class="text-body-sm text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">تعرفه تبلیغات</a>
+            <a href="#payment-steps" class="text-body-sm text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">راهنمای پرداخت</a>
+          </div>
+
+          <!-- Community & Ads Contact Column -->
+          <div class="md:col-span-4 flex flex-col gap-gutter-sm">
+            <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface mb-gutter-xs">ارتباط و کامیونیتی</h3>
+            <a href="https://rubika.ir/Moein_x_karimi" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-gutter-sm text-body-sm text-on-surface-variant hover:text-accent transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">groups</span>
+              <span>کانال رسمی روبیکا (Moein_x_karimi)</span>
+            </a>
+            <a href="https://rubika.ir/Moeinx_ads" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-gutter-sm text-body-sm text-on-surface-variant hover:text-accent transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">campaign</span>
+              <span>مدیریت تبلیغات در روبیکا (Moeinx_ads)</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="pt-gutter-lg flex flex-col sm:flex-row items-center justify-between gap-gutter-sm text-on-surface-variant">
+          <p data-design-text-token="body-sm" class="font-body text-body-sm">تمامی حقوق برای برند MOEIN محفوظ است.</p>
+          <p data-design-text-token="label-sm" class="font-mono text-label-sm">Minecraft Bedrock Mobile</p>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Mobile Navigation Drawer -->
+  <dialog id="mobile-nav-drawer" data-component-id="modal-drawer" data-component-type="modal" data-component-variant="drawer" aria-labelledby="mobile-nav-title" class="m-0 h-full max-h-none w-80 max-w-full bg-surface-container/80 glass-panel border-l border-on-surface/15 p-gutter-lg text-on-surface backdrop:bg-surface/80 backdrop:backdrop-blur-md">
+    <header class="flex items-center justify-between gap-gutter-md mb-gutter-lg">
+      <h2 id="mobile-nav-title" data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">منوی MOEIN</h2>
+      <button id="mobile-menu-close" type="button" aria-label="بستن منو" class="inline-flex items-center justify-center w-9 h-9 rounded-md bg-surface-container-high/70 border border-on-surface/15 text-on-surface hover:text-accent">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+      </button>
+    </header>
+    <nav class="flex flex-col gap-gutter-sm">
+      <a href="../moein-homepage/MoeinHomepage.html" class="mobile-nav-link px-gutter-md py-3 rounded-md bg-surface-container-high/60 hover:bg-surface-container-highest/70 border border-on-surface/10 text-on-surface font-label text-label-lg transition-colors duration-state-change">خانه</a>
+      <a href="../moein-mods-archive/MoeinModsArchive.html" class="mobile-nav-link px-gutter-md py-3 rounded-md bg-surface-container-high/60 hover:bg-surface-container-highest/70 border border-on-surface/10 text-on-surface font-label text-label-lg transition-colors duration-state-change">مودها و محتوا</a>
+      <a href="#ads-top" class="mobile-nav-link px-gutter-md py-3 rounded-md bg-surface-container-highest/75 border border-accent/40 text-on-surface font-label text-label-lg">تعرفه تبلیغات</a>
+      <a href="#payment-steps" class="mobile-nav-link px-gutter-md py-3 rounded-md bg-surface-container-high/60 hover:bg-surface-container-highest/70 border border-on-surface/10 text-on-surface font-label text-label-lg transition-colors duration-state-change">راهنمای پرداخت</a>
+      <a href="https://rubika.ir/Moein_x_karimi" target="_blank" rel="noopener noreferrer" class="px-gutter-md py-3 rounded-md bg-primary/90 hover:bg-primary-hover text-on-primary glass-btn font-label text-label-lg text-center mt-gutter-sm">عضویت در کانال روبیکا</a>
+    </nav>
+  </dialog>
+
+  <!-- Persian Toast Notification -->
+  <div id="toast" role="status" aria-live="polite" hidden class="fixed top-24 left-6 z-50 px-gutter-lg py-3 rounded-md bg-surface-container-highest/80 glass-panel border border-accent/60 text-on-surface font-label text-label-md">
+    متن سفارش با موفقیت کپی شد.
+  </div>
+
+  <script>
+    (function () {
+      const toFa = (n) => n.toLocaleString('fa-IR');
+
+      // Mobile Navigation Drawer
+      const mobileDrawer = document.getElementById('mobile-nav-drawer');
+      const mobileOpen = document.getElementById('mobile-menu-open');
+      const mobileClose = document.getElementById('mobile-menu-close');
+
+      if (mobileOpen && mobileDrawer) {
+        mobileOpen.addEventListener('click', () => mobileDrawer.showModal());
+      }
+      if (mobileClose && mobileDrawer) {
+        mobileClose.addEventListener('click', () => mobileDrawer.close());
+      }
+      document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+        link.addEventListener('click', () => mobileDrawer && mobileDrawer.close());
+      });
+
+      // Order Builder Logic
+      const planSelect = document.getElementById('ad-plan');
+      const titleInput = document.getElementById('ad-title');
+      const linksInput = document.getElementById('ad-links');
+      const descInput = document.getElementById('ad-desc');
+      const rubikaDec = document.getElementById('rubika-links-dec');
+      const rubikaInc = document.getElementById('rubika-links-inc');
+      const rubikaCountEl = document.getElementById('rubika-links-count');
+      const otherCheck = document.getElementById('other-platform-check');
+      const otherNoteEl = document.getElementById('other-platform-note');
+      const totalEl = document.getElementById('builder-total');
+      const previewEl = document.getElementById('order-preview');
+      const copyBtn = document.getElementById('copy-builder-btn');
+      const toastEl = document.getElementById('toast');
+
+      let rubikaExtraLinks = 0;
+
+      const buildOrderText = () => {
+        const selectedOpt = planSelect.options[planSelect.selectedIndex];
+        const planLabel = selectedOpt.getAttribute('data-label') || selectedOpt.textContent;
+        const basePrice = Number(planSelect.value || 20000);
+        const total = basePrice + rubikaExtraLinks * 20000;
+
+        const titleVal = (titleInput.value || '').trim() || 'مشخص نشده';
+        const linksVal = (linksInput.value || '').trim() || 'ندارد';
+        const descVal = (descInput.value || '').trim() || 'ندارد';
+        const hasOther = otherCheck.checked;
+
+        rubikaCountEl.textContent = toFa(rubikaExtraLinks);
+        totalEl.textContent = `${toFa(total)} تومان`;
+        if (hasOther) {
+          otherNoteEl.removeAttribute('hidden');
+        } else {
+          otherNoteEl.setAttribute('hidden', '');
+        }
+
+        const lines = [
+          'سفارش تبلیغ در MOEIN',
+          `پلن انتخابی: ${planLabel}`,
+          `نام کانال / سرور: ${titleVal}`,
+          `تعداد لینک اضافه روبیکا: ${toFa(rubikaExtraLinks)} (${toFa(rubikaExtraLinks * 20000)} تومان)`,
+          `لینک پلتفرم غیر از روبیکا: ${hasOther ? 'دارد (نیازمند اعلام قیمت جداگانه)' : 'ندارد'}`,
+          `لینک‌ها / آیدی بنر: ${linksVal}`,
+          `توضیحات بنر: ${descVal}`,
+          `مبلغ محاسبه‌شده: ${toFa(total)} تومان${hasOther ? ' + هزینه لینک پلتفرم دیگر' : ''}`,
+          'ارسال به مدیریت: https://rubika.ir/Moeinx_ads'
+        ];
+
+        const text = lines.join('\n');
+        previewEl.textContent = text;
+        return text;
+      };
+
+      document.querySelectorAll('.pick-plan-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const price = btn.getAttribute('data-price');
+          if (price) {
+            planSelect.value = price;
+            buildOrderText();
+          }
+          document.getElementById('order-builder').scrollIntoView({ behavior: 'smooth' });
+        });
+      });
+
+      [planSelect, titleInput, linksInput, descInput, otherCheck].forEach((el) => {
+        if (el) {
+          el.addEventListener('input', buildOrderText);
+          el.addEventListener('change', buildOrderText);
+        }
+      });
+
+      if (rubikaDec) {
+        rubikaDec.addEventListener('click', () => {
+          if (rubikaExtraLinks > 0) {
+            rubikaExtraLinks -= 1;
+            buildOrderText();
+          }
+        });
+      }
+      if (rubikaInc) {
+        rubikaInc.addEventListener('click', () => {
+          rubikaExtraLinks += 1;
+          buildOrderText();
+        });
+      }
+
+      const showToast = (msg) => {
+        if (!toastEl) return;
+        toastEl.textContent = msg;
+        toastEl.removeAttribute('hidden');
+        setTimeout(() => {
+          toastEl.setAttribute('hidden', '');
+        }, 2800);
+      };
+
+      if (copyBtn) {
+        copyBtn.addEventListener('click', async () => {
+          const text = buildOrderText();
+          try {
+            await navigator.clipboard.writeText(text);
+            showToast('متن سفارش با موفقیت کپی شد؛ به Moeinx_ads ارسال کنید.');
+          } catch {
+            showToast('متن سفارش آماده است؛ لطفاً از کادر بالا کپی کنید.');
+          }
+        });
+      }
+
+      buildOrderText();
+    })();
+  </script>
+
+
+</body></html>

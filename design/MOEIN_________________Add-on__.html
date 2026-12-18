@@ -1,0 +1,822 @@
+<!DOCTYPE html><html lang="fa" dir="rtl" class="dark scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MOEIN | آرشیو مودها و Add-onهای بدراک</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="8a3b89b841370a34===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'surface': '#0B0708',
+        'surface-container-low': '#12090A',
+        'surface-container': '#180C0D',
+        'surface-container-high': '#231113',
+        'surface-container-highest': '#2E1719',
+        'on-surface': '#F7ECEC',
+        'on-surface-variant': '#CFA9AB',
+        'on-surface-muted': '#8C6668',
+        'primary': '#C4141F',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#E2222B',
+        'primary-deep': '#8C0F18',
+        'primary-container': '#410003',
+        'on-primary-container': '#FFDAD6',
+        'accent': '#FF3B45',
+        'on-accent': '#0B0708',
+        'outline': '#5C403D',
+        'outline-variant': '#351B1D',
+        'success': '#22C55E',
+        'on-success': '#052E16',
+        'warning': '#F59E0B',
+        'on-warning': '#451A03',
+        'error': '#FF5449',
+        'on-error': '#410002',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'section-sm': '40px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Vazirmatn"', 'sans-serif'],
+        'headline': ['"Vazirmatn"', 'sans-serif'],
+        'title': ['"Vazirmatn"', 'sans-serif'],
+        'body': ['"Vazirmatn"', 'sans-serif'],
+        'label': ['"Vazirmatn"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '60px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['30px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '800' }],
+        'headline-lg': ['36px', { lineHeight: '46px', letterSpacing: '-0.25px', fontWeight: '800' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '800' }],
+        'headline-md': ['28px', { lineHeight: '38px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-sm': ['22px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['17px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+
+    .glass-panel {
+      backdrop-filter: blur(20px) saturate(140%);
+      -webkit-backdrop-filter: blur(20px) saturate(140%);
+      box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.09), 0 20px 50px -20px rgba(196, 20, 31, 0.35);
+    }
+
+    .glass-card {
+      backdrop-filter: blur(16px) saturate(135%);
+      -webkit-backdrop-filter: blur(16px) saturate(135%);
+      box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.1), 0 14px 36px -16px rgba(0, 0, 0, 0.72);
+      transition: transform 220ms cubic-bezier(0.2, 0, 0, 1), border-color 150ms ease-out, box-shadow 220ms ease-out;
+    }
+
+    .glass-card:hover {
+      transform: translateY(-4px);
+      box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.18), 0 22px 48px -14px rgba(255, 59, 69, 0.3);
+    }
+
+    .glass-btn {
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.18), 0 10px 28px -10px rgba(196, 20, 31, 0.55);
+      transition: transform 150ms ease-out, background-color 150ms ease-out, border-color 150ms ease-out, box-shadow 150ms ease-out;
+    }
+
+    .glass-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.25), 0 16px 34px -10px rgba(255, 59, 69, 0.65);
+    }
+
+    @keyframes glassReveal {
+      from {
+        opacity: 0;
+        transform: translateY(18px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes orbFloat {
+      0%, 100% {
+        transform: translate3d(0, 0, 0) scale(1);
+        opacity: 0.75;
+      }
+      50% {
+        transform: translate3d(28px, -22px, 0) scale(1.12);
+        opacity: 1;
+      }
+    }
+
+    @keyframes neonPulse {
+      0%, 100% {
+        box-shadow: 0 0 14px rgba(255, 59, 69, 0.28), inset 0 0 12px rgba(255, 59, 69, 0.12);
+      }
+      50% {
+        box-shadow: 0 0 28px rgba(255, 59, 69, 0.55), inset 0 0 18px rgba(255, 59, 69, 0.22);
+      }
+    }
+
+    @keyframes beaconPing {
+      0% {
+        transform: scale(1);
+        opacity: 0.85;
+      }
+      75%, 100% {
+        transform: scale(2.4);
+        opacity: 0;
+      }
+    }
+
+    @keyframes neonSweep {
+      0% {
+        background-position: 200% 0;
+      }
+      100% {
+        background-position: -200% 0;
+      }
+    }
+
+    @keyframes btnSheen {
+      0%, 72% {
+        transform: translateX(140%) skewX(-20deg);
+      }
+      100% {
+        transform: translateX(-140%) skewX(-20deg);
+      }
+    }
+
+    .neon-text {
+      text-shadow: 0 0 18px rgba(255, 59, 69, 0.6), 0 0 38px rgba(196, 20, 31, 0.35);
+    }
+
+    .neon-border {
+      border-color: rgba(255, 59, 69, 0.55) !important;
+      box-shadow: 0 0 22px rgba(255, 59, 69, 0.28), inset 0 0 16px rgba(255, 59, 69, 0.12);
+    }
+
+    .neon-pulse {
+      animation: neonPulse 3.2s ease-in-out infinite;
+    }
+
+    .neon-beacon {
+      position: relative;
+    }
+    .neon-beacon::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 9999px;
+      background-color: #FF3B45;
+      animation: beaconPing 2s cubic-bezier(0, 0, 0.2, 1) infinite;
+    }
+
+    .neon-divider {
+      height: 1px;
+      width: 100%;
+      background: linear-gradient(90deg, transparent 0%, rgba(196, 20, 31, 0.35) 20%, rgba(255, 59, 69, 0.95) 50%, rgba(196, 20, 31, 0.35) 80%, transparent 100%);
+      background-size: 200% 100%;
+      box-shadow: 0 0 14px rgba(255, 59, 69, 0.55);
+      animation: neonSweep 5s linear infinite;
+    }
+
+    .neon-btn-glow {
+      position: relative;
+      overflow: hidden;
+      box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.25), 0 0 22px rgba(255, 59, 69, 0.45);
+    }
+    .neon-btn-glow::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      width: 45%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.28), transparent);
+      animation: btnSheen 4.5s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    .orb-float-1 {
+      animation: orbFloat 11s ease-in-out infinite;
+    }
+    .orb-float-2 {
+      animation: orbFloat 14s ease-in-out infinite reverse;
+    }
+    .orb-float-3 {
+      animation: orbFloat 16s ease-in-out infinite;
+    }
+
+    .reveal {
+      animation: glassReveal 520ms cubic-bezier(0.2, 0, 0, 1) both;
+    }
+
+    .reveal-delay-1 { animation-delay: 80ms; }
+    .reveal-delay-2 { animation-delay: 160ms; }
+    .reveal-delay-3 { animation-delay: 240ms; }
+    .reveal-delay-4 { animation-delay: 320ms; }
+    .reveal-delay-5 { animation-delay: 400ms; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal, .glass-card, .glass-btn, .neon-pulse, .neon-beacon::after, .neon-divider, .neon-btn-glow::after, .orb-float-1, .orb-float-2, .orb-float-3 {
+        animation: none !important;
+        transition: none !important;
+        transform: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+  <div class="relative min-h-screen flex flex-col bg-surface overflow-x-clip">
+    <!-- Ambient Crimson Neon Depth Layers for Glass Refraction -->
+    <div aria-hidden="true" class="pointer-events-none fixed inset-0 z-0 overflow-hidden">
+      <div class="orb-float-1 absolute -top-40 right-1/4 w-96 h-96 rounded-full bg-primary/25 blur-3xl"></div>
+      <div class="orb-float-2 absolute top-1/3 -left-24 w-96 h-96 rounded-full bg-accent/20 blur-3xl"></div>
+      <div class="orb-float-3 absolute bottom-1/4 right-1/3 w-96 h-96 rounded-full bg-primary-deep/30 blur-3xl"></div>
+    </div>
+
+    <!-- Header & Navigation (Shared Shell) -->
+    <header class="sticky top-0 z-40 bg-surface-container/60 glass-panel border-b border-accent/25">
+      <div class="max-w-7xl mx-auto px-page-margin h-20 flex items-center justify-between gap-gutter-md">
+        <!-- MOEIN Brand Logo -->
+        <a href="../moein-homepage/MoeinHomepage.html" class="group flex items-center gap-gutter-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-md p-1">
+          <span class="w-10 h-10 rounded-md bg-surface-container-highest/70 border border-accent/40 neon-pulse flex items-center justify-center shrink-0">
+            <svg viewBox="0 0 64 64" class="w-7 h-7" aria-hidden="true">
+              <path d="M13 48V16h9l10 14 10-14h9v32h-9V30L32 44 22 30v18z" fill="#FF3B45"></path>
+            </svg>
+          </span>
+          <span class="flex flex-col">
+            <span data-design-text-token="title-md" class="font-headline text-title-md text-on-surface leading-none">MOEIN</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">ماینکرفت بدراک موبایل</span>
+          </span>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav aria-label="منوی اصلی" class="hidden lg:flex items-center gap-gutter-xs px-gutter-sm py-1.5 rounded-full bg-surface-container-high/45 border border-on-surface/10">
+          <a href="../moein-homepage/MoeinHomepage.html" class="px-gutter-md py-2 rounded-full text-on-surface-variant hover:text-on-surface hover:bg-surface-container-highest/50 transition-colors duration-state-change">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">خانه</span>
+          </a>
+          <a href="#archive-top" aria-current="page" class="px-gutter-md py-2 rounded-full bg-surface-container-highest/70 text-on-surface transition-colors duration-state-change">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">مودها و محتوا</span>
+          </a>
+          <a href="../moein-advertising/MoeinAdvertising.html" class="px-gutter-md py-2 rounded-full text-on-surface-variant hover:text-on-surface hover:bg-surface-container-highest/50 transition-colors duration-state-change">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">تعرفه تبلیغات</span>
+          </a>
+          <a href="../moein-homepage/MoeinHomepage.html#payment" class="px-gutter-md py-2 rounded-full text-on-surface-variant hover:text-on-surface hover:bg-surface-container-highest/50 transition-colors duration-state-change">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">راهنمای پرداخت</span>
+          </a>
+        </nav>
+
+        <!-- Desktop Actions & Mobile Menu Trigger -->
+        <div class="flex items-center gap-gutter-sm">
+          <a href="https://rubika.ir/Moein_x_karimi" target="_blank" rel="noopener noreferrer" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="hidden sm:inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2.5 rounded-md bg-primary/90 hover:bg-primary-hover active:bg-primary-deep text-on-primary glass-btn focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">forum</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">کانال روبیکا</span>
+          </a>
+
+          <button id="mobile-menu-open" type="button" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="باز کردن منوی ناوبری" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-md bg-surface-container-high/60 hover:bg-surface-container-highest/80 border border-on-surface/15 text-on-surface transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">menu</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="archive-top" class="relative z-10 flex-1">
+      <!-- Archive Header & Search/Filter Toolbar -->
+      <section class="max-w-7xl mx-auto px-page-margin pt-section-sm lg:pt-section pb-gutter-xl">
+        <div class="p-gutter-lg lg:p-gutter-xl rounded-xl bg-surface-container/50 glass-panel neon-border flex flex-col gap-gutter-lg reveal">
+          <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-sm">
+              <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" class="w-fit inline-flex items-center gap-gutter-sm px-gutter-md py-1 rounded-full bg-primary-container/75 border border-accent/55 neon-pulse text-on-primary-container">
+                <span class="w-2.5 h-2.5 rounded-full bg-accent neon-beacon" aria-hidden="true"></span>
+                <span data-design-text-token="label-md" class="font-label text-label-md">تست‌شده روی Minecraft Bedrock موبایل</span>
+              </span>
+              <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface neon-text text-balance">
+                آرشیو مودها و Add-onهای بدراک
+              </h1>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant max-w-prose text-pretty">
+                مجموعه منتخب مودهای گیم‌پلی، Add-onهای ماب و باس، پک‌های افزایش FPS و شیدرهای سبک برای اجرای روان روی گوشی.
+              </p>
+            </div>
+
+            <div class="flex items-center gap-gutter-sm shrink-0">
+              <span id="results-count" data-design-text-token="label-md" class="px-gutter-md py-2 rounded-md bg-surface-container-high/60 border border-on-surface/10 font-label text-label-md text-on-surface-variant tabular-nums">
+                نمایش ۶ مورد
+              </span>
+            </div>
+          </div>
+
+          <!-- Search & Sort Controls -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-md items-center pt-gutter-sm border-t border-on-surface/10">
+            <div class="lg:col-span-7 relative">
+              <label for="mod-search" class="sr-only">جستجوی مود یا Add-on</label>
+              <span class="material-symbols-outlined text-title-md text-on-surface-variant absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+              <input id="mod-search" type="search" placeholder="جستجو بر اساس نام مود، نسخه یا کاربرد (مثلاً FPS، شیدر، باس)..." class="w-full pr-11 pl-4 py-3 rounded-md bg-surface-container-high/65 border border-on-surface/15 text-on-surface placeholder:text-on-surface-variant font-body text-body-md focus:border-accent focus:ring-accent">
+            </div>
+
+            <div class="lg:col-span-5 flex flex-wrap sm:flex-nowrap items-center gap-gutter-sm">
+              <label for="mod-sort" class="font-label text-label-md text-on-surface-variant shrink-0">مرتب‌سازی:</label>
+              <select id="mod-sort" class="w-full py-3 px-gutter-md rounded-md bg-surface-container-high/65 border border-on-surface/15 text-on-surface font-body text-body-md focus:border-accent focus:ring-accent">
+                <option value="newest">جدیدترین انتشار</option>
+                <option value="popular">محبوب‌ترین بین بازیکنان</option>
+                <option value="lightest">سبک‌ترین حجم فایل</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Category Filter Chips -->
+          <div id="mod-filters" class="flex flex-wrap items-center gap-gutter-sm" role="group" aria-label="فیلتر دسته‌بندی مودها">
+            <button type="button" data-filter="all" class="archive-filter-btn px-gutter-md py-2 rounded-full bg-primary/90 text-on-primary glass-btn font-label text-label-md">همه موارد</button>
+            <button type="button" data-filter="fps" class="archive-filter-btn px-gutter-md py-2 rounded-full bg-surface-container-high/55 hover:bg-surface-container-highest/75 text-on-surface-variant hover:text-on-surface border border-on-surface/15 font-label text-label-md transition-colors duration-state-change">کاهش لگ و FPS</button>
+            <button type="button" data-filter="addon" class="archive-filter-btn px-gutter-md py-2 rounded-full bg-surface-container-high/55 hover:bg-surface-container-highest/75 text-on-surface-variant hover:text-on-surface border border-on-surface/15 font-label text-label-md transition-colors duration-state-change">Add-on ماب و باس</button>
+            <button type="button" data-filter="mod" class="archive-filter-btn px-gutter-md py-2 rounded-full bg-surface-container-high/55 hover:bg-surface-container-highest/75 text-on-surface-variant hover:text-on-surface border border-on-surface/15 font-label text-label-md transition-colors duration-state-change">مود گیم‌پلی</button>
+            <button type="button" data-filter="resource" class="archive-filter-btn px-gutter-md py-2 rounded-full bg-surface-container-high/55 hover:bg-surface-container-highest/75 text-on-surface-variant hover:text-on-surface border border-on-surface/15 font-label text-label-md transition-colors duration-state-change">شیدر و ریسورس‌پک</button>
+          </div>
+        </div>
+      </section>
+
+      <div aria-hidden="true" class="max-w-7xl mx-auto px-page-margin pb-gutter-xl"><div class="neon-divider"></div></div>
+
+      <!-- Mods & Add-ons Grid -->
+      <section class="max-w-7xl mx-auto px-page-margin pb-section">
+        <div id="mods-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-lg items-stretch">
+
+          <!-- Mod Card 1: FPS Boost -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-category="fps" data-title="پک کاهش لگ و افزایش FPS (Bedrock Boost)" data-tags="fps لگ بهینه سازی سرعت فریم ریت موبایل ضعیف" data-popularity="98" data-size="4.2" data-date="6" class="mod-card h-full flex flex-col justify-between overflow-hidden rounded-lg bg-surface-container/55 glass-card border border-on-surface/15 hover:border-accent/60 reveal">
+            <div>
+              <div class="relative aspect-video w-full overflow-hidden bg-surface-container-high">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDqDxtAM08Bqzw0t9lp-ruBKzcSD0yNSBSwI4s3TSGmZ4uQnVq3f8Wib_Fecn8h03MiTpWYNtzJAI_nwLylbFIDZE2lttaMizC_PfLnbWShbKu0a4AxXaqycLAHW-97eWtnhpi5Aj0piF5Cr56e72o4DwecGjgZG4L9BD_MlZJFXX_Q-N2BJ0HQS0Iy7eQrcNG1e3eiOmSMLlMBaIp7-t2vIyCtZeHpsqPor4l1pSVqORfOyvE" alt="پک کاهش لگ و افزایش FPS در ماینکرفت موبایل" class="w-full h-full object-cover" data-stitch-original-src="ca3d4a1501c82367===../../images/cat_videos.jpg">
+                <span class="absolute top-3 right-3 px-gutter-sm py-1 rounded-md bg-surface/80 glass-panel border border-on-surface/15 font-mono text-label-sm text-on-surface">
+                  .mcpack
+                </span>
+              </div>
+              <div class="p-gutter-lg flex flex-col gap-gutter-sm">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span data-design-text-token="label-sm" class="px-gutter-sm py-0.5 rounded-full bg-primary-container/70 border border-accent/35 text-on-primary-container font-label text-label-sm">کاهش لگ و FPS</span>
+                  <span data-design-text-token="label-sm" class="font-mono text-label-sm text-on-surface-variant tabular-nums">v1.21+ • ۴.۲ MB</span>
+                </div>
+                <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">پک کاهش لگ Bedrock Boost</h2>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+                  حذف ذرات سنگین و بهینه‌سازی رندر چانک‌ها برای اجرای روان‌تر بازی روی گوشی‌های میان‌رده و اقتصادی.
+                </p>
+              </div>
+            </div>
+            <footer class="px-gutter-lg pb-gutter-lg flex items-center justify-between gap-gutter-sm">
+              <button type="button" class="open-mod-detail w-full py-2.5 px-gutter-md rounded-md bg-primary/90 hover:bg-primary-hover text-on-primary glass-btn font-label text-label-lg" data-mod-name="پک کاهش لگ Bedrock Boost" data-mod-cat="کاهش لگ و FPS" data-mod-ver="۱.۲۱ و بالاتر" data-mod-format=".mcpack" data-mod-size="۴.۲ مگابایت" data-mod-desc="این پک با کاهش افکت‌های سنگین باران، دود و بهینه‌سازی رندر بافت‌ها، افت فریم در مبارزات PvP و سرورهای شلوغ BedWars را به حداقل می‌رساند.">
+                مشاهده و راهنمای نصب
+              </button>
+            </footer>
+          </article>
+
+          <!-- Mod Card 2: Mythic Mobs Add-on -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-category="addon" data-title="Add-on باس‌ها و ماب‌های افسانه‌ای (Mythic Mobs)" data-tags="addon باس ماب هیولا مبارزه غار ابسیدین" data-popularity="94" data-size="18.5" data-date="5" class="mod-card h-full flex flex-col justify-between overflow-hidden rounded-lg bg-surface-container/55 glass-card border border-on-surface/15 hover:border-accent/60 reveal reveal-delay-1">
+            <div>
+              <div class="relative aspect-video w-full overflow-hidden bg-surface-container-high">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrCRmcmqyENH0GY07VwOZHtT8vocJg6fsF5QukzsjYPhon7p6Rid9L_0SkVy24I4_jfotjOm9gWsWCKXLIzhUFy34wyPjt2gHJesIeB8U0VG0yZMd8gdgv67M-iEJZoHV3pxXVNoqloS5zs-1hGzrhEGOIRDQe3p1bEhJrzVn9_pYcQgdyVa3pZHGmPwUJsGlzsNu-ud93-QfJWGJzpacXlwz7R1q_2EC0yf1TOAjrlNdsFT" alt="Add-on باس‌ها و ماب‌های افسانه‌ای در ماینکرفت بدراک" class="w-full h-full object-cover" data-stitch-original-src="c658dbb8ec45058b===../../images/mod_mobs.jpg">
+                <span class="absolute top-3 right-3 px-gutter-sm py-1 rounded-md bg-surface/80 glass-panel border border-on-surface/15 font-mono text-label-sm text-on-surface">
+                  .mcaddon
+                </span>
+              </div>
+              <div class="p-gutter-lg flex flex-col gap-gutter-sm">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span data-design-text-token="label-sm" class="px-gutter-sm py-0.5 rounded-full bg-primary-container/70 border border-accent/35 text-on-primary-container font-label text-label-sm">Add-on ماب و باس</span>
+                  <span data-design-text-token="label-sm" class="font-mono text-label-sm text-on-surface-variant tabular-nums">v1.21.40+ • ۱۸.۵ MB</span>
+                </div>
+                <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Add-on باس‌های افسانه‌ای</h2>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+                  اضافه‌شدن ۸ باس جدید با انیمیشن اختصاصی، حملات ویژه و غنیمت‌های نادر در بایوم‌های تاریک.
+                </p>
+              </div>
+            </div>
+            <footer class="px-gutter-lg pb-gutter-lg">
+              <button type="button" class="open-mod-detail w-full py-2.5 px-gutter-md rounded-md bg-primary/90 hover:bg-primary-hover text-on-primary glass-btn font-label text-label-lg" data-mod-name="Add-on باس‌های افسانه‌ای" data-mod-cat="Add-on ماب و باس" data-mod-ver="۱.۲۱.۴۰ و بالاتر" data-mod-format=".mcaddon" data-mod-size="۱۸.۵ مگابایت" data-mod-desc="شامل ۸ باس‌فایت چالش‌برانگیز با هوش مصنوعی پیشرفته، افکت‌های صوتی اختصاصی و آیتم‌های ویژه پس از شکست هر باس.">
+                مشاهده و راهنمای نصب
+              </button>
+            </footer>
+          </article>
+
+          <!-- Mod Card 3: Crimson Armory Mod -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-category="mod" data-title="مود سلاح‌ها و زره‌های پیشرفته (Crimson Armory)" data-tags="مود سلاح شمشیر زره ندرایت pvp مبارزه" data-popularity="91" data-size="12.8" data-date="4" class="mod-card h-full flex flex-col justify-between overflow-hidden rounded-lg bg-surface-container/55 glass-card border border-on-surface/15 hover:border-accent/60 reveal reveal-delay-2">
+            <div>
+              <div class="relative aspect-video w-full overflow-hidden bg-surface-container-high">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrCDFLdaDnwU6VTDd7bkTk2Xb_bcVsNUN9qMJU_W_N0U8g_bVFjgkwhwhdsKaxCBpMRoN9dcu64nqU4EdHhNHvZU-P-Iw9Cu_-SLGrvQ8cun4IBtACBJ23FAKf4EBr3GhbOZRzGC_acOs_NLCEGzv8BDEWPAXBOd11StUkspCjjCP5PJ1TOQ5VnDHx-vQBagiC_67NJrQlaOgeXu2_lW4iZAhQzPduhJ3fQtavQbs51FG_P_" alt="مود سلاح‌ها و زره‌های پیشرفته Crimson Armory" class="w-full h-full object-cover" data-stitch-original-src="178b3319909c6a85===../../images/mod_armor.jpg">
+                <span class="absolute top-3 right-3 px-gutter-sm py-1 rounded-md bg-surface/80 glass-panel border border-on-surface/15 font-mono text-label-sm text-on-surface">
+                  .mcaddon
+                </span>
+              </div>
+              <div class="p-gutter-lg flex flex-col gap-gutter-sm">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span data-design-text-token="label-sm" class="px-gutter-sm py-0.5 rounded-full bg-primary-container/70 border border-accent/35 text-on-primary-container font-label text-label-sm">مود گیم‌پلی</span>
+                  <span data-design-text-token="label-sm" class="font-mono text-label-sm text-on-surface-variant tabular-nums">v1.21+ • ۱۲.۸ MB</span>
+                </div>
+                <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">مود سلاح‌های Crimson Armory</h2>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+                  بیش از ۱۵ شمشیر، سپر و ست زره قابل ساخت در میز کرفتینگ با افکت‌های مبارزه‌ای متعادل برای بقا.
+                </p>
+              </div>
+            </div>
+            <footer class="px-gutter-lg pb-gutter-lg">
+              <button type="button" class="open-mod-detail w-full py-2.5 px-gutter-md rounded-md bg-primary/90 hover:bg-primary-hover text-on-primary glass-btn font-label text-label-lg" data-mod-name="مود سلاح‌های Crimson Armory" data-mod-cat="مود گیم‌پلی" data-mod-ver="۱.۲۱ و بالاتر" data-mod-format=".mcaddon" data-mod-size="۱۲.۸ مگابایت" data-mod-desc="تمامی سلاح‌ها و زره‌های جدید از طریق دستور ساخت مشخص در حالت Survival قابل دسترسی هستند و بدون نیاز به فعال‌سازی کدهای پیچیده اجرا می‌شوند.">
+                مشاهده و راهنمای نصب
+              </button>
+            </footer>
+          </article>
+
+          <!-- Mod Card 4: Obsidian Lite Shader -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-category="resource" data-title="شیدر سبک موبایل (Obsidian Lite Shader)" data-tags="شیدر ریسورس پک نورپردازی آب سایه گرافیک موبایل" data-popularity="96" data-size="9.4" data-date="3" class="mod-card h-full flex flex-col justify-between overflow-hidden rounded-lg bg-surface-container/55 glass-card border border-on-surface/15 hover:border-accent/60 reveal reveal-delay-3">
+            <div>
+              <div class="relative aspect-video w-full overflow-hidden bg-surface-container-high">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBzuQDQ005EKyZlbJop1ar8DKxvJKgPtGZlhj836QUioizJMnb6YlJLgweM5N54TEl7evcWtJNCziJv4tzeMUTrzu9NcBxjIk-dUwvMSC8yw0UW7Tc3P5VWCx-UVX2bBnZi7Pbr3Z1epPUb9S6tNGsIIl1U9RJwkH-BOoGFWEUJ_5K_aY6evurBoNFKSZyn09cKZ5L7v1DJeV6CIRBom_gl47wv16CS8wgkK-6ibU0gxI77S8s" alt="شیدر سبک موبایل Obsidian Lite Shader" class="w-full h-full object-cover" data-stitch-original-src="c33b7a961877244e===../../images/mod_shader.jpg">
+                <span class="absolute top-3 right-3 px-gutter-sm py-1 rounded-md bg-surface/80 glass-panel border border-on-surface/15 font-mono text-label-sm text-on-surface">
+                  .mcpack
+                </span>
+              </div>
+              <div class="p-gutter-lg flex flex-col gap-gutter-sm">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span data-design-text-token="label-sm" class="px-gutter-sm py-0.5 rounded-full bg-primary-container/70 border border-accent/35 text-on-primary-container font-label text-label-sm">شیدر و ریسورس‌پک</span>
+                  <span data-design-text-token="label-sm" class="font-mono text-label-sm text-on-surface-variant tabular-nums">v1.20–1.21 • ۹.۴ MB</span>
+                </div>
+                <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">شیدر سبک Obsidian Lite</h2>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+                  بازتاب طبیعی آب، آسمان سه‌بعدی و نور گرم مشعل‌ها با کمترین مصرف باتری و سازگاری با RenderDragon.
+                </p>
+              </div>
+            </div>
+            <footer class="px-gutter-lg pb-gutter-lg">
+              <button type="button" class="open-mod-detail w-full py-2.5 px-gutter-md rounded-md bg-primary/90 hover:bg-primary-hover text-on-primary glass-btn font-label text-label-lg" data-mod-name="شیدر سبک Obsidian Lite" data-mod-cat="شیدر و ریسورس‌پک" data-mod-ver="۱.۲۰ تا ۱.۲۱" data-mod-format=".mcpack" data-mod-size="۹.۴ مگابایت" data-mod-desc="طراحی‌شده اختصاصی برای موتور گرافیکی RenderDragon در اندروید و iOS تا بدون داغ شدن گوشی، نورپردازی و سایه‌های جذابی تجربه کنید.">
+                مشاهده و راهنمای نصب
+              </button>
+            </footer>
+          </article>
+
+          <!-- Mod Card 5: Smart Survival Tools -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-category="mod" data-title="مود بقا و ساخت‌وساز هوشمند (Smart Survival)" data-tags="مود بقا سوروایول ابزار ماین درخت سریع ساخت و ساز" data-popularity="87" data-size="6.7" data-date="2" class="mod-card h-full flex flex-col justify-between overflow-hidden rounded-lg bg-surface-container/55 glass-card border border-on-surface/15 hover:border-accent/60 reveal reveal-delay-4">
+            <div>
+              <div class="relative aspect-video w-full overflow-hidden bg-surface-container-high">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrCXiRXe0o-biiZctI4OwApQ1aRueijryXopli53tBnMKUO3P2PLJCdycoGhJZCu4W5Qaib_pp0ZtZsfPf7la3FKImaivHNMwDLtThLNQ2pnAjLrBKa6nVVlbhYDK0havmolRE0zzDF_sxZjY6PBS56MmiNtEVskX0MADyFk8nrfIVQ0KVtqpjdnRgkftgXQZaMDDvcEobUnbuKOvurOL3V8W4gIhQKJZSFYY7VUWuutsstt" alt="مود بقا و ساخت‌وساز هوشمند Smart Survival" class="w-full h-full object-cover" data-stitch-original-src="e747b7cafc707a66===../../images/cat_mods.jpg">
+                <span class="absolute top-3 right-3 px-gutter-sm py-1 rounded-md bg-surface/80 glass-panel border border-on-surface/15 font-mono text-label-sm text-on-surface">
+                  .mcaddon
+                </span>
+              </div>
+              <div class="p-gutter-lg flex flex-col gap-gutter-sm">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span data-design-text-token="label-sm" class="px-gutter-sm py-0.5 rounded-full bg-primary-container/70 border border-accent/35 text-on-primary-container font-label text-label-sm">مود گیم‌پلی</span>
+                  <span data-design-text-token="label-sm" class="font-mono text-label-sm text-on-surface-variant tabular-nums">v1.21+ • ۶.۷ MB</span>
+                </div>
+                <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">مود ابزار بقا Smart Survival</h2>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+                  قطع یک‌جای درختان، مرتب‌سازی خودکار چست‌ها و نمایش دوام ابزار روی صفحه برای بازی سریع‌تر.
+                </p>
+              </div>
+            </div>
+            <footer class="px-gutter-lg pb-gutter-lg">
+              <button type="button" class="open-mod-detail w-full py-2.5 px-gutter-md rounded-md bg-primary/90 hover:bg-primary-hover text-on-primary glass-btn font-label text-label-lg" data-mod-name="مود ابزار بقا Smart Survival" data-mod-cat="مود گیم‌پلی" data-mod-ver="۱.۲۱ و بالاتر" data-mod-format=".mcaddon" data-mod-size="۶.۷ مگابایت" data-mod-desc="ابزارهای کاربردی برای دنیای Survival که بدون تغییر در بالانس اصلی بازی، سرعت جمع‌آوری منابع و مدیریت صندوق‌ها را چند برابر می‌کند.">
+                مشاهده و راهنمای نصب
+              </button>
+            </footer>
+          </article>
+
+          <!-- Mod Card 6: Hidden Dungeons Add-on -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-category="addon" data-title="Add-on دانجن‌ها و گنجینه‌های مخفی (Hidden Dungeons)" data-tags="addon دانجن غار گنج استراکچر ماجراجویی بدراک" data-popularity="89" data-size="22.1" data-date="1" class="mod-card h-full flex flex-col justify-between overflow-hidden rounded-lg bg-surface-container/55 glass-card border border-on-surface/15 hover:border-accent/60 reveal reveal-delay-5">
+            <div>
+              <div class="relative aspect-video w-full overflow-hidden bg-surface-container-high">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDsTLmKtHNHVxkViwV59xR4Qgn4j5ZoS5xvarAzivp4LcbHKPlBjyYayctbq_cYmsn0TI5EDNv_73kE-DR0r6v8TtPz4mjlqV9XBF7rM_lIq3wV9CRRZLa6fsF_4AJo3vawpWdDO-g8_VgUWByUM94Mnk-4WZmmGEjVg77X44Unfe6aYM3ALgXCWaxGhbDkVnHVtP1hTmsz40AQpBfrk63hxIqIkW6SnZ8_ltZ31x_jJVh5aFimqg" alt="Add-on دانجن‌ها و گنجینه‌های مخفی" class="w-full h-full object-cover" data-stitch-original-src="6c0ffa27c9acad82===../../images/mod_dungeons.jpg">
+                <span class="absolute top-3 right-3 px-gutter-sm py-1 rounded-md bg-surface/80 glass-panel border border-on-surface/15 font-mono text-label-sm text-on-surface">
+                  .mcaddon
+                </span>
+              </div>
+              <div class="p-gutter-lg flex flex-col gap-gutter-sm">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span data-design-text-token="label-sm" class="px-gutter-sm py-0.5 rounded-full bg-primary-container/70 border border-accent/35 text-on-primary-container font-label text-label-sm">Add-on ماب و باس</span>
+                  <span data-design-text-token="label-sm" class="font-mono text-label-sm text-on-surface-variant tabular-nums">v1.21.20+ • ۲۲.۱ MB</span>
+                </div>
+                <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Add-on دانجن‌های مخفی</h2>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+                  ساختارهای زیرزمینی جدید، تله‌های ردستونی و صندوق‌های گنج در دنیای Overworld و Nether.
+                </p>
+              </div>
+            </div>
+            <footer class="px-gutter-lg pb-gutter-lg">
+              <button type="button" class="open-mod-detail w-full py-2.5 px-gutter-md rounded-md bg-primary/90 hover:bg-primary-hover text-on-primary glass-btn font-label text-label-lg" data-mod-name="Add-on دانجن‌های مخفی" data-mod-cat="Add-on ماب و باس" data-mod-ver="۱.۲۱.۲۰ و بالاتر" data-mod-format=".mcaddon" data-mod-size="۲۲.۱ مگابایت" data-mod-desc="بیش از ۱۲ دانجن تصادفی را به نقشه دنیای شما اضافه می‌کند که هر کدام دارای نگهبانان ویژه، اتاق‌های مخفی و جوایز ارزشمند هستند.">
+                مشاهده و راهنمای نصب
+              </button>
+            </footer>
+          </article>
+
+        </div>
+
+        <!-- Empty Search/Filter State -->
+        <div id="mods-empty" hidden class="mt-gutter-xl p-gutter-xl rounded-xl bg-surface-container/55 glass-panel border border-on-surface/15 text-center flex flex-col items-center gap-gutter-md">
+          <span class="material-symbols-outlined text-display-lg-mobile text-accent" aria-hidden="true">search_off</span>
+          <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">موردی با این مشخصات پیدا نشد</h2>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant max-w-prose">
+            عبارت جستجو را تغییر دهید یا فیلتر دسته‌بندی را روی «همه موارد» قرار دهید.
+          </p>
+          <button id="reset-filters-btn" type="button" class="px-gutter-lg py-2.5 rounded-md bg-primary/90 hover:bg-primary-hover text-on-primary glass-btn font-label text-label-lg">
+            نمایش همه مودها
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer (Shared Shell) -->
+    <footer class="relative z-10 bg-surface-container-low/60 glass-panel border-t border-on-surface/10">
+      <div class="max-w-7xl mx-auto px-page-margin py-section-sm">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-xl pb-gutter-xl border-b border-on-surface/10">
+          <!-- Brand Column -->
+          <div class="md:col-span-5 flex flex-col gap-gutter-md">
+            <a href="../moein-homepage/MoeinHomepage.html" class="flex items-center gap-gutter-sm w-fit">
+              <span class="w-10 h-10 rounded-md bg-surface-container-highest/70 border border-on-surface/15 flex items-center justify-center shrink-0">
+                <svg viewBox="0 0 64 64" class="w-7 h-7" aria-hidden="true">
+                  <path d="M13 48V16h9l10 14 10-14h9v32h-9V30L32 44 22 30v18z" fill="#FF3B45"></path>
+                </svg>
+              </span>
+              <span data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">MOEIN</span>
+            </a>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant max-w-prose">
+              کامیونیتی تخصصی مود، Add-on، محتوای PvP، آموزش BedWars و بهینه‌سازی ماینکرفت بدراک موبایل برای بازیکنان فارسی‌زبان.
+            </p>
+          </div>
+
+          <!-- Navigation Column -->
+          <div class="md:col-span-3 flex flex-col gap-gutter-sm">
+            <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface mb-gutter-xs">دسترسی سریع</h3>
+            <a href="../moein-homepage/MoeinHomepage.html" class="text-body-sm text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">خانه</a>
+            <a href="#archive-top" class="text-body-sm text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">مودها و محتوا</a>
+            <a href="../moein-homepage/MoeinHomepage.html#advertising" class="text-body-sm text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">تعرفه تبلیغات</a>
+            <a href="../moein-homepage/MoeinHomepage.html#payment" class="text-body-sm text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">راهنمای پرداخت</a>
+          </div>
+
+          <!-- Community & Ads Contact Column -->
+          <div class="md:col-span-4 flex flex-col gap-gutter-sm">
+            <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface mb-gutter-xs">ارتباط و کامیونیتی</h3>
+            <a href="https://rubika.ir/Moein_x_karimi" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-gutter-sm text-body-sm text-on-surface-variant hover:text-accent transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">groups</span>
+              <span>کانال رسمی روبیکا (Moein_x_karimi)</span>
+            </a>
+            <a href="https://rubika.ir/Moeinx_ads" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-gutter-sm text-body-sm text-on-surface-variant hover:text-accent transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">campaign</span>
+              <span>مدیریت تبلیغات در روبیکا (Moeinx_ads)</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="pt-gutter-lg flex flex-col sm:flex-row items-center justify-between gap-gutter-sm text-on-surface-variant">
+          <p data-design-text-token="body-sm" class="font-body text-body-sm">تمامی حقوق برای برند MOEIN محفوظ است.</p>
+          <p data-design-text-token="label-sm" class="font-mono text-label-sm">Minecraft Bedrock Mobile</p>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Mobile Navigation Drawer -->
+  <dialog id="mobile-nav-drawer" data-component-id="modal-drawer" data-component-type="modal" data-component-variant="drawer" aria-labelledby="mobile-nav-title" class="m-0 h-full max-h-none w-80 max-w-full bg-surface-container/80 glass-panel border-l border-on-surface/15 p-gutter-lg text-on-surface backdrop:bg-surface/80 backdrop:backdrop-blur-md">
+    <header class="flex items-center justify-between gap-gutter-md mb-gutter-lg">
+      <h2 id="mobile-nav-title" data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">منوی MOEIN</h2>
+      <button id="mobile-menu-close" type="button" aria-label="بستن منو" class="inline-flex items-center justify-center w-9 h-9 rounded-md bg-surface-container-high/70 border border-on-surface/15 text-on-surface hover:text-accent">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+      </button>
+    </header>
+    <nav class="flex flex-col gap-gutter-sm">
+      <a href="../moein-homepage/MoeinHomepage.html" class="mobile-nav-link px-gutter-md py-3 rounded-md bg-surface-container-high/60 hover:bg-surface-container-highest/70 border border-on-surface/10 text-on-surface font-label text-label-lg transition-colors duration-state-change">خانه</a>
+      <a href="#archive-top" class="mobile-nav-link px-gutter-md py-3 rounded-md bg-surface-container-highest/75 border border-accent/40 text-on-surface font-label text-label-lg">مودها و محتوا</a>
+      <a href="../moein-homepage/MoeinHomepage.html#advertising" class="mobile-nav-link px-gutter-md py-3 rounded-md bg-surface-container-high/60 hover:bg-surface-container-highest/70 border border-on-surface/10 text-on-surface font-label text-label-lg transition-colors duration-state-change">تعرفه تبلیغات</a>
+      <a href="../moein-homepage/MoeinHomepage.html#payment" class="mobile-nav-link px-gutter-md py-3 rounded-md bg-surface-container-high/60 hover:bg-surface-container-highest/70 border border-on-surface/10 text-on-surface font-label text-label-lg transition-colors duration-state-change">راهنمای پرداخت</a>
+      <a href="https://rubika.ir/Moein_x_karimi" target="_blank" rel="noopener noreferrer" class="px-gutter-md py-3 rounded-md bg-primary/90 hover:bg-primary-hover text-on-primary glass-btn font-label text-label-lg text-center mt-gutter-sm">عضویت در کانال روبیکا</a>
+    </nav>
+  </dialog>
+
+  <!-- Mod Detail & Install Modal -->
+  <dialog id="mod-detail-modal" data-component-id="modal-standard" data-component-type="modal" data-component-variant="standard" aria-labelledby="mod-modal-title" aria-describedby="mod-modal-desc" class="w-full max-w-lg rounded-lg bg-surface-container/85 glass-panel border border-on-surface/15 p-gutter-lg text-on-surface backdrop:bg-surface/80 backdrop:backdrop-blur-md">
+    <header class="flex items-start justify-between gap-gutter-md mb-gutter-md">
+      <div class="flex flex-col gap-gutter-xs">
+        <span id="mod-modal-cat" class="w-fit px-gutter-sm py-0.5 rounded-full bg-primary-container/70 border border-accent/35 text-on-primary-container font-label text-label-sm">دسته‌بندی</span>
+        <h2 id="mod-modal-title" data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">نام مود</h2>
+      </div>
+      <button id="mod-modal-close" type="button" aria-label="بستن پنجره" class="inline-flex items-center justify-center w-9 h-9 rounded-md bg-surface-container-high/70 border border-on-surface/15 text-on-surface hover:text-accent shrink-0">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+      </button>
+    </header>
+
+    <div class="flex flex-col gap-gutter-md mb-gutter-lg">
+      <p id="mod-modal-desc" data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">توضیحات مود</p>
+
+      <div class="grid grid-cols-3 gap-gutter-sm p-gutter-md rounded-md bg-surface-container-high/60 border border-on-surface/15">
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm text-on-surface-variant">نسخه بدراک</span>
+          <span id="mod-modal-ver" class="font-label text-label-md text-on-surface">۱.۲۱+</span>
+        </div>
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm text-on-surface-variant">فرمت فایل</span>
+          <span id="mod-modal-format" class="font-mono text-label-md text-accent">.mcaddon</span>
+        </div>
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm text-on-surface-variant">حجم</span>
+          <span id="mod-modal-size" class="font-label text-label-md text-on-surface tabular-nums">۱۰ MB</span>
+        </div>
+      </div>
+
+      <div class="p-gutter-md rounded-md bg-surface-container-high/45 border border-on-surface/10 flex flex-col gap-gutter-xs">
+        <h3 class="font-title text-title-md text-on-surface">راهنمای نصب سریع روی گوشی</h3>
+        <p class="font-body text-body-sm text-on-surface-variant">
+          پس از دریافت فایل از کانال روبیکای MOEIN، روی فایل ضربه بزنید و گزینه Open with Minecraft را انتخاب کنید؛ سپس در بخش Resource / Behavior Packs دنیا آن را فعال نمایید.
+        </p>
+      </div>
+    </div>
+
+    <footer class="flex flex-wrap items-center justify-end gap-gutter-sm">
+      <a href="https://moeinxkarimi.github.io/mk/mods/" target="_blank" rel="noopener noreferrer" class="px-gutter-md py-2.5 rounded-md bg-surface-container-high/70 hover:bg-surface-container-highest/80 text-on-surface border border-on-surface/15 glass-btn font-label text-label-lg">
+        صفحه مرجع مودها
+      </a>
+      <a href="https://rubika.ir/Moein_x_karimi" target="_blank" rel="noopener noreferrer" class="px-gutter-md py-2.5 rounded-md bg-primary/90 hover:bg-primary-hover text-on-primary glass-btn font-label text-label-lg">
+        دریافت فایل در روبیکا
+      </a>
+    </footer>
+  </dialog>
+
+  <script>
+    (function () {
+      // Mobile Navigation Drawer
+      const mobileDrawer = document.getElementById('mobile-nav-drawer');
+      const mobileOpen = document.getElementById('mobile-menu-open');
+      const mobileClose = document.getElementById('mobile-menu-close');
+
+      if (mobileOpen && mobileDrawer) {
+        mobileOpen.addEventListener('click', () => mobileDrawer.showModal());
+      }
+      if (mobileClose && mobileDrawer) {
+        mobileClose.addEventListener('click', () => mobileDrawer.close());
+      }
+      document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+        link.addEventListener('click', () => mobileDrawer && mobileDrawer.close());
+      });
+
+      // Archive Search, Category Filter & Sort
+      const searchInput = document.getElementById('mod-search');
+      const sortSelect = document.getElementById('mod-sort');
+      const filterBtns = document.querySelectorAll('.archive-filter-btn');
+      const modsGrid = document.getElementById('mods-grid');
+      const modCards = Array.from(document.querySelectorAll('.mod-card'));
+      const resultsCount = document.getElementById('results-count');
+      const emptyState = document.getElementById('mods-empty');
+      const resetBtn = document.getElementById('reset-filters-btn');
+
+      let activeCategory = 'all';
+
+      const applyArchiveFilters = () => {
+        const query = (searchInput.value || '').trim().toLowerCase();
+        const sortBy = sortSelect.value;
+
+        // Sort cards in DOM
+        const sorted = [...modCards].sort((a, b) => {
+          if (sortBy === 'popular') {
+            return Number(b.dataset.popularity) - Number(a.dataset.popularity);
+          }
+          if (sortBy === 'lightest') {
+            return Number(a.dataset.size) - Number(b.dataset.size);
+          }
+          return Number(b.dataset.date) - Number(a.dataset.date);
+        });
+        sorted.forEach((card) => modsGrid.appendChild(card));
+
+        let visibleCount = 0;
+        sorted.forEach((card) => {
+          const cat = card.dataset.category || '';
+          const title = (card.dataset.title || '').toLowerCase();
+          const tags = (card.dataset.tags || '').toLowerCase();
+          const matchesCat = activeCategory === 'all' || cat === activeCategory;
+          const matchesSearch = !query || title.includes(query) || tags.includes(query);
+
+          if (matchesCat && matchesSearch) {
+            card.removeAttribute('hidden');
+            visibleCount += 1;
+          } else {
+            card.setAttribute('hidden', '');
+          }
+        });
+
+        resultsCount.textContent = `نمایش ${visibleCount.toLocaleString('fa-IR')} مورد`;
+        if (visibleCount === 0) {
+          emptyState.removeAttribute('hidden');
+        } else {
+          emptyState.setAttribute('hidden', '');
+        }
+      };
+
+      filterBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeCategory = btn.getAttribute('data-filter') || 'all';
+          filterBtns.forEach((b) => {
+            b.classList.remove('bg-primary/90', 'text-on-primary', 'glass-btn');
+            b.classList.add('bg-surface-container-high/55', 'text-on-surface-variant', 'border', 'border-on-surface/15');
+          });
+          btn.classList.add('bg-primary/90', 'text-on-primary', 'glass-btn');
+          btn.classList.remove('bg-surface-container-high/55', 'text-on-surface-variant', 'border', 'border-on-surface/15');
+          applyArchiveFilters();
+        });
+      });
+
+      if (searchInput) {
+        searchInput.addEventListener('input', applyArchiveFilters);
+      }
+      if (sortSelect) {
+        sortSelect.addEventListener('change', applyArchiveFilters);
+      }
+      if (resetBtn) {
+        resetBtn.addEventListener('click', () => {
+          searchInput.value = '';
+          sortSelect.value = 'newest';
+          const allBtn = document.querySelector('.archive-filter-btn[data-filter="all"]');
+          if (allBtn) allBtn.click();
+        });
+      }
+
+      // Mod Detail Modal
+      const modModal = document.getElementById('mod-detail-modal');
+      const modModalClose = document.getElementById('mod-modal-close');
+      const modTitleEl = document.getElementById('mod-modal-title');
+      const modCatEl = document.getElementById('mod-modal-cat');
+      const modVerEl = document.getElementById('mod-modal-ver');
+      const modFormatEl = document.getElementById('mod-modal-format');
+      const modSizeEl = document.getElementById('mod-modal-size');
+      const modDescEl = document.getElementById('mod-modal-desc');
+
+      document.querySelectorAll('.open-mod-detail').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          modTitleEl.textContent = btn.dataset.modName || '';
+          modCatEl.textContent = btn.dataset.modCat || '';
+          modVerEl.textContent = btn.dataset.modVer || '';
+          modFormatEl.textContent = btn.dataset.modFormat || '';
+          modSizeEl.textContent = btn.dataset.modSize || '';
+          modDescEl.textContent = btn.dataset.modDesc || '';
+          modModal.showModal();
+        });
+      });
+
+      if (modModalClose && modModal) {
+        modModalClose.addEventListener('click', () => modModal.close());
+      }
+    })();
+  </script>
+
+
+</body></html>
