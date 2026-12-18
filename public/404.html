@@ -1,15 +1,17 @@
 <!doctype html>
-<html lang="en">
+<html lang="fa" dir="rtl">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Redirecting…</title>
+    <meta name="robots" content="noindex" />
+    <title>در حال انتقال…</title>
   </head>
   <body>
-    <p>Redirecting to MOEIN…</p>
+    <p>در حال انتقال به MOEIN…</p>
     <script>
       (function () {
-        var repositoryBase = '/m/';
+        // Keep this in sync with vite.config.ts and the GitHub repository name.
+        var repositoryBase = '/minecraft.ir/';
         var path = window.location.pathname;
         var relativePath = path.indexOf(repositoryBase) === 0
           ? path.slice(repositoryBase.length)
