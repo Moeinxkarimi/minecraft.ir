@@ -9,9 +9,9 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 export default defineConfig(() => {
   return {
-    // GitHub Pages serves this project from /m/; relative asset URLs
-    // also keep the app working when deployed under a repository subpath.
-    base: '/m/',
+    // This is a GitHub Pages project site. The base must match the repository
+    // name so Vite emits working asset URLs under /minecraft.ir/.
+    base: '/minecraft.ir/',
     plugins: [
       react(),
       tailwindcss(),
