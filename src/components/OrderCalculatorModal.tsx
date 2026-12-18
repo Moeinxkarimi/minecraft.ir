@@ -73,7 +73,7 @@ export const OrderCalculatorModal: React.FC<OrderCalculatorModalProps> = ({
       `پلن انتخابی: ${selectedPlan.label}`,
       `تعداد لینک اضافه روبیکا: ${toPersianDigits(extraLinks)} (${toPersianDigits(extraLinks * RUBIKA_EXTRA_LINK_PRICE)} تومان)`,
       `لینک پلتفرم‌های دیگر: ${hasOtherPlatforms ? 'دارد؛ هزینه جداگانه با مدیریت هماهنگ شود' : 'ندارد'}`,
-      `مبلغ کل: ${toPersianDigits(total)} تومان`,
+      `مبلغ پلن و لینک‌های روبیکا: ${toPersianDigits(total)} تومان`,
       `توضیحات: ${note.trim() || 'ندارد'}`,
     ].join('\n');
 
@@ -182,7 +182,7 @@ export const OrderCalculatorModal: React.FC<OrderCalculatorModalProps> = ({
             type="text"
             value={note}
             onChange={(e) => setNote(e.target.value)}
-            placeholder="نام کانال، سرور یا لینک روبیکا..."
+            placeholder="نام کانال، سرور یا لینک‌های تبلیغاتی..."
             className="rounded-md bg-surface-container-high/70 border border-on-surface/15 text-on-surface placeholder:text-on-surface-muted font-body text-body-md px-3 py-2.5 focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent"
           />
         </div>
