@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { AD_PLANS, toPersianDigits } from '../data/moeinData';
+import { AD_PLANS, RUBIKA_EXTRA_LINK_PRICE, toPersianDigits } from '../data/moeinData';
 import { copyTextToClipboard } from '../utils/clipboard';
 
 interface OrderCalculatorModalProps {
@@ -18,6 +18,7 @@ export const OrderCalculatorModal: React.FC<OrderCalculatorModalProps> = ({
   const dialogRef = useRef<HTMLDialogElement>(null);
   const [selectedPrice, setSelectedPrice] = useState<number>(initialPrice || 20000);
   const [extraLinks, setExtraLinks] = useState<number>(0);
+  const [hasOtherPlatforms, setHasOtherPlatforms] = useState<boolean>(false);
   const [note, setNote] = useState<string>('');
 
   useEffect(() => {
@@ -29,6 +30,7 @@ export const OrderCalculatorModal: React.FC<OrderCalculatorModalProps> = ({
 
     setSelectedPrice(validPrice);
     setExtraLinks(0);
+    setHasOtherPlatforms(false);
     setNote('');
   }, [isOpen, initialPrice]);
 
@@ -63,14 +65,15 @@ export const OrderCalculatorModal: React.FC<OrderCalculatorModalProps> = ({
   }, [onClose]);
 
   const selectedPlan = AD_PLANS.find((p) => p.price === selectedPrice) || AD_PLANS[0];
-  const total = selectedPrice + extraLinks * 20000;
+  const total = selectedPrice + extraLinks * RUBIKA_EXTRA_LINK_PRICE;
 
   const handleCopy = async () => {
     const orderText = [
       'سفارش تبلیغ در MOEIN',
       `پلن انتخابی: ${selectedPlan.label}`,
-      `تعداد لینک اضافه: ${toPersianDigits(extraLinks)}`,
-      `مبلغ کل: ${toPersianDigits(total)} تومان`,
+      `تعداد لینک اضافه روبیکا: ${toPersianDigits(extraLinks)} (${toPersianDigits(extraLinks * RUBIKA_EXTRA_LINK_PRICE)} تومان)`,
+      `لینک پلتفرم‌های دیگر: ${hasOtherPlatforms ? 'دارد؛ هزینه جداگانه با مدیریت هماهنگ شود' : 'ندارد'}`,
+      `مبلغ پلن و لینک‌های روبیکا: ${toPersianDigits(total)} تومان`,
       `توضیحات: ${note.trim() || 'ندارد'}`,
     ].join('\n');
 
@@ -131,8 +134,8 @@ export const OrderCalculatorModal: React.FC<OrderCalculatorModalProps> = ({
 
         <div className="flex items-center justify-between gap-gutter-md p-gutter-md rounded-md bg-surface-container-high/60 border border-on-surface/15">
           <div>
-            <p className="font-label text-label-md text-on-surface">لینک اضافه بر اساس پلتفرم</p>
-            <p className="font-body text-body-sm text-on-surface-variant">هر لینک اضافه: ۲۰٬۰۰۰ تومان</p>
+            <p className="font-label text-label-md text-on-surface">لینک اضافه روبیکا</p>
+            <p className="font-body text-body-sm text-on-surface-variant">هر لینک اضافه روبیکا: {toPersianDigits(RUBIKA_EXTRA_LINK_PRICE)} تومان</p>
           </div>
           <div className="flex items-center gap-gutter-sm">
             <button
@@ -157,6 +160,19 @@ export const OrderCalculatorModal: React.FC<OrderCalculatorModalProps> = ({
           </div>
         </div>
 
+        <label className="flex items-center gap-gutter-sm p-gutter-md rounded-md bg-surface-container-high/45 border border-on-surface/10 cursor-pointer">
+          <input
+            type="checkbox"
+            checked={hasOtherPlatforms}
+            onChange={(e) => setHasOtherPlatforms(e.target.checked)}
+            className="rounded bg-surface-container border-on-surface/30 text-primary focus:ring-accent shrink-0 w-4 h-4 accent-primary"
+          />
+          <span className="flex flex-col gap-gutter-xs">
+            <span className="font-label text-label-md text-on-surface">لینک پلتفرم‌های دیگر هم دارم</span>
+            <span className="font-body text-body-sm text-on-surface-variant">هزینهٔ این لینک‌ها در مبلغ بالا محاسبه نشده و باید جداگانه با مدیریت هماهنگ شود.</span>
+          </span>
+        </label>
+
         <div className="flex flex-col gap-gutter-xs">
           <label htmlFor="order-note" className="font-label text-label-md text-on-surface">
             توضیحات سفارش / بنر یا کانال
@@ -166,13 +182,13 @@ export const OrderCalculatorModal: React.FC<OrderCalculatorModalProps> = ({
             type="text"
             value={note}
             onChange={(e) => setNote(e.target.value)}
-            placeholder="نام کانال، سرور یا لینک پلتفرم..."
+            placeholder="نام کانال، سرور یا لینک‌های تبلیغاتی..."
             className="rounded-md bg-surface-container-high/70 border border-on-surface/15 text-on-surface placeholder:text-on-surface-muted font-body text-body-md px-3 py-2.5 focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent"
           />
         </div>
 
         <div className="p-gutter-md rounded-md bg-primary-container/50 border border-on-surface/15 flex items-center justify-between">
-          <span className="font-label text-label-lg text-on-surface">مبلغ قابل پرداخت:</span>
+          <span className="font-label text-label-lg text-on-surface">مبلغ پلن و لینک‌های روبیکا:</span>
           <span className="font-title text-title-lg text-accent tabular-nums">
             {toPersianDigits(total)} تومان
           </span>

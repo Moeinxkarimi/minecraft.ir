@@ -107,7 +107,7 @@ export const LATEST_CONTENT: LatestContentItem[] = [
     description: 'معرفی مودهای تست‌شده روی موبایل همراه با فایل .mcaddon و راهنمای فعال‌سازی.',
     image: IMAGES.catMods,
     imageAlt: 'جدیدترین مودهای ماینکرفت بدراک',
-    href: 'https://moeinxkarimi.github.io/mk/addons/',
+    href: 'https://moeinxkarimi.github.io/minecraft.ir/mods/',
     fallbackIcon: 'extension',
   },
   {
@@ -118,7 +118,7 @@ export const LATEST_CONTENT: LatestContentItem[] = [
     description: 'افزایش دقت ضربه، کاهش لگ در درگیری‌ها و چیدمان حرفه‌ای دکمه‌های موبایل.',
     image: IMAGES.catPvp,
     imageAlt: 'آموزش‌های PvP موبایل',
-    href: 'https://moeinxkarimi.github.io/mk/pvp/',
+    href: 'https://rubika.ir/Moein_x_karimi',
     fallbackIcon: 'swords',
   },
   {
@@ -140,7 +140,7 @@ export const LATEST_CONTENT: LatestContentItem[] = [
     description: 'اطلاع‌رسانی آپدیت‌های جدید Minecraft Bedrock و تنظیمات روان‌تر شدن بازی در موبایل.',
     image: IMAGES.catVideos,
     imageAlt: 'اخبار و آپدیت‌های ماینکرفت',
-    href: 'https://moeinxkarimi.github.io/mk/fps/',
+    href: 'https://rubika.ir/Moein_x_karimi',
     fallbackIcon: 'speed',
   },
 ];
@@ -279,6 +279,8 @@ export const MODS_ARCHIVE: ModItem[] = [
     fallbackIcon: 'castle',
   },
 ];
+
+export const RUBIKA_EXTRA_LINK_PRICE = 20000;
 
 export const AD_PLANS: AdPlan[] = [
   {

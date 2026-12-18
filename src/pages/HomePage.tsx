@@ -168,7 +168,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onShowToast }) =
               </p>
               <div className="pt-gutter-xs">
                 <a
-                  href="https://moeinxkarimi.github.io/mk/pvp/"
+                  href="https://rubika.ir/Moein_x_karimi"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2.5 rounded-md bg-primary/90 hover:bg-primary-hover text-on-primary glass-btn focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
@@ -197,7 +197,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onShowToast }) =
                 </p>
               </div>
               <a
-                href="https://moeinxkarimi.github.io/mk/guides/"
+                href="https://rubika.ir/Moein_x_karimi"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="w-fit inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-2.5 rounded-md bg-primary/90 hover:bg-primary-hover text-on-primary glass-btn focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
