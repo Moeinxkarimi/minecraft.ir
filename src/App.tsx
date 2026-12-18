@@ -20,13 +20,18 @@ function getRouteSegments(): string[] {
   return window.location.pathname.split('/').filter(Boolean);
 }
 
+function getRouteFromSegment(segment: string | undefined): PageRoute | null {
+  const normalized = segment?.toLowerCase();
+  if (normalized === 'mods') return 'mods';
+  if (normalized === 'advertising' || normalized === 'ads') return 'advertising';
+  return null;
+}
+
 function getInitialRoute(): PageRoute {
-  const fallbackRoute = new URLSearchParams(window.location.search).get('route')?.toLowerCase();
+  const fallbackRoute = new URLSearchParams(window.location.search).get('route');
+  const routeFromQuery = getRouteFromSegment(fallbackRoute || undefined);
   const segments = getRouteSegments();
-  const lastSegment = (fallbackRoute || segments[segments.length - 1] || '').toLowerCase();
-  if (lastSegment === 'mods') return 'mods';
-  if (lastSegment === 'advertising' || lastSegment === 'ads') return 'advertising';
-  return 'home';
+  return routeFromQuery ?? getRouteFromSegment(segments[segments.length - 1]) ?? 'home';
 }
 
 function getAppBasePath(): string {
