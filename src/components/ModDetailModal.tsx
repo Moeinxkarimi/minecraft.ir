@@ -99,7 +99,7 @@ export const ModDetailModal: React.FC<ModDetailModalProps> = ({ mod, onClose }) 
 
       <footer className="flex flex-wrap items-center justify-end gap-gutter-sm">
         <a
-          href="https://moeinxkarimi.github.io/mk/mods/"
+          href="https://moeinxkarimi.github.io/minecraft.ir/mods/"
           target="_blank"
           rel="noopener noreferrer"
           className="px-gutter-md py-2.5 rounded-md bg-surface-container-high/70 hover:bg-surface-container-highest/80 text-on-surface border border-on-surface/15 glass-btn font-label text-label-lg"
