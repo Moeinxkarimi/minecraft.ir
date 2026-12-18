@@ -131,8 +131,8 @@ export const OrderCalculatorModal: React.FC<OrderCalculatorModalProps> = ({
 
         <div className="flex items-center justify-between gap-gutter-md p-gutter-md rounded-md bg-surface-container-high/60 border border-on-surface/15">
           <div>
-            <p className="font-label text-label-md text-on-surface">لینک اضافه بر اساس پلتفرم</p>
-            <p className="font-body text-body-sm text-on-surface-variant">هر لینک اضافه: ۲۰٬۰۰۰ تومان</p>
+            <p className="font-label text-label-md text-on-surface">لینک اضافه روبیکا</p>
+            <p className="font-body text-body-sm text-on-surface-variant">هر لینک اضافه روبیکا: ۲۰٬۰۰۰ تومان</p>
           </div>
           <div className="flex items-center gap-gutter-sm">
             <button
@@ -166,7 +166,7 @@ export const OrderCalculatorModal: React.FC<OrderCalculatorModalProps> = ({
             type="text"
             value={note}
             onChange={(e) => setNote(e.target.value)}
-            placeholder="نام کانال، سرور یا لینک پلتفرم..."
+            placeholder="نام کانال، سرور یا لینک روبیکا..."
             className="rounded-md bg-surface-container-high/70 border border-on-surface/15 text-on-surface placeholder:text-on-surface-muted font-body text-body-md px-3 py-2.5 focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent"
           />
         </div>
