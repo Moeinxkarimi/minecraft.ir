@@ -118,7 +118,7 @@ export const AdvertisingPage: React.FC<AdvertisingPageProps> = ({ onShowToast })
               </p>
               <p className="font-body text-body-md text-on-surface-variant text-pretty">
                 هر لینک اضافه به بنر شما در روبیکا{' '}
-                <strong className="text-on-surface">۲۰٬۰۰۰ تومان</strong> هزینه دارد. توجه کنید این تعرفه فقط برای لینک‌های{' '}
+                <strong className="text-on-surface">{toPersianDigits(RUBIKA_EXTRA_LINK_PRICE)} تومان</strong> هزینه دارد. توجه کنید این تعرفه فقط برای لینک‌های{' '}
                 <strong className="text-on-surface">روبیکا</strong> است و لینک پلتفرم‌های دیگر (تلگرام، یوتیوب، اینستاگرام و...) قیمت جداگانه دارد.
               </p>
             </div>
@@ -247,7 +247,7 @@ export const AdvertisingPage: React.FC<AdvertisingPageProps> = ({ onShowToast })
                   لینک اضافه روبیکا در بنر
                 </p>
                 <p className="font-body text-body-sm text-on-surface-variant">
-                  هر لینک اضافه روبیکا: ${toPersianDigits(RUBIKA_EXTRA_LINK_PRICE)} تومان
+                  هر لینک اضافه روبیکا: {toPersianDigits(RUBIKA_EXTRA_LINK_PRICE)} تومان
                 </p>
               </div>
               <div className="flex items-center gap-gutter-sm shrink-0">
