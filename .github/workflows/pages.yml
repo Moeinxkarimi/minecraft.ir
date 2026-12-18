@@ -31,6 +31,12 @@ jobs:
         run: npm run lint
       - name: Build production bundle
         run: npm run build
+      - name: Verify GitHub Pages output paths
+        run: |
+          test -s dist/index.html
+          test -s dist/404.html
+          grep -q '/minecraft.ir/assets/' dist/index.html
+          grep -q "var repositoryBase = '/minecraft.ir/'" dist/404.html
       - name: Disable Jekyll processing
         run: touch dist/.nojekyll
       - name: Configure GitHub Pages
