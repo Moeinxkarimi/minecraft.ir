@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { AD_PLANS, toPersianDigits } from '../data/moeinData';
+import { AD_PLANS, RUBIKA_EXTRA_LINK_PRICE, toPersianDigits } from '../data/moeinData';
 import { copyTextToClipboard } from '../utils/clipboard';
 
 interface AdvertisingPageProps {
@@ -19,7 +19,7 @@ export const AdvertisingPage: React.FC<AdvertisingPageProps> = ({ onShowToast })
     [selectedPrice]
   );
 
-  const totalAmount = selectedPrice + rubikaExtraLinks * 20000;
+  const totalAmount = selectedPrice + rubikaExtraLinks * RUBIKA_EXTRA_LINK_PRICE;
 
   const generatedOrderText = useMemo(() => {
     const titleVal = adTitle.trim() || 'مشخص نشده';
@@ -31,7 +31,7 @@ export const AdvertisingPage: React.FC<AdvertisingPageProps> = ({ onShowToast })
       `پلن انتخابی: ${selectedPlan.label}`,
       `نام کانال / سرور: ${titleVal}`,
       `تعداد لینک اضافه روبیکا: ${toPersianDigits(rubikaExtraLinks)} (${toPersianDigits(
-        rubikaExtraLinks * 20000
+        rubikaExtraLinks * RUBIKA_EXTRA_LINK_PRICE
       )} تومان)`,
       `لینک پلتفرم غیر از روبیکا: ${
         hasOtherPlatforms ? 'دارد (نیازمند اعلام قیمت جداگانه)' : 'ندارد'
@@ -247,7 +247,7 @@ export const AdvertisingPage: React.FC<AdvertisingPageProps> = ({ onShowToast })
                   لینک اضافه روبیکا در بنر
                 </p>
                 <p className="font-body text-body-sm text-on-surface-variant">
-                  هر لینک اضافه روبیکا: ۲۰٬۰۰۰ تومان
+                  هر لینک اضافه روبیکا: ${toPersianDigits(RUBIKA_EXTRA_LINK_PRICE)} تومان
                 </p>
               </div>
               <div className="flex items-center gap-gutter-sm shrink-0">
