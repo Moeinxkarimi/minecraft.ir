@@ -280,6 +280,8 @@ export const MODS_ARCHIVE: ModItem[] = [
   },
 ];
 
+export const RUBIKA_EXTRA_LINK_PRICE = 20000;
+
 export const AD_PLANS: AdPlan[] = [
   {
     id: '3h',
